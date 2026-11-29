@@ -18,6 +18,8 @@ public class StoryController extends KeyAdapter {
     private TypewriterThread typer;
     private boolean finished;
 
+    private Runnable onFinish;
+
     /**
      * Crea la escena con la vista y el modelo
      *
@@ -62,7 +64,19 @@ public class StoryController extends KeyAdapter {
      */
     private void finishStory() {
         finished = true;
-        System.out.println("Fin de la historia");
+        if (onFinish != null) {
+            onFinish.run();
+        }
+    }
+
+    /**
+     * Guarda lo que se debe hacer cuando la historia
+     * termine, por ejemplo ir al primer nivel
+     *
+     * @param onFinish accion que se ejecuta al terminar la historia
+     */
+    public void setOnFinish(Runnable onFinish) {
+        this.onFinish = onFinish;
     }
 
     /**
