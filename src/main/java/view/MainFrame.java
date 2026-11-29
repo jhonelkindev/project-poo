@@ -3,11 +3,7 @@ package view;
 import controller.GameLoopThread;
 import controller.KeyboardController;
 import controller.StoryController;
-import model.Agent;
-import model.Part;
-import model.StoryData;
-import model.Zone;
-import model.Zone1BoilerRoom;
+import model.*;
 
 import javax.swing.*;
 import java.awt.*;
@@ -21,12 +17,59 @@ public class MainFrame extends JFrame {
     private JLabel objectivesLabel;
     private JLabel carryingLabel;
 
+    /**
+     * Nombres de las pantallas que aparecen en el juego
+     */
+    public static final String WELCOME = "WELCOME";
+    public static final String INSTRUCTIONS = "INSTRUCTIONES";
+    public static final String RANKING = "RANKING";
+    public static final String STORY = "STORY";
+    public static final String GAME = "GAME";
 
-    public MainFrame() {
-        setTitle("jueguito poo");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setResizable(false);
+    private CardLayout cardLayout = new CardLayout();
+    private JPanel cards = new JPanel(cardLayout);
+    private StoryPanel storyPanel = new StoryPanel();
+    private StoryController story;
+    private GameLoopThread gameLoop;
 
+    /**
+     * Muestra una pantalla del juego
+     *
+     * @param name nombre de la carta
+     *
+     */
+    public void showScreen(String name) {
+        cardLayout.show(cards, name);
+    }
+
+    /**
+     * Muestra los paneles de la historia y cuando
+     * el jugador termina lo lleva a un nivel
+     *
+     * @param scenes   paneles de historia
+     * @param onFinish que hace cuando se acaba la historia
+     */
+    public void startStory(StoryScene[] scenes, Runnable onFinish) {
+        if (story != null) {
+            storyPanel.removeKeyListener(story);
+        }
+        story = new StoryController(storyPanel, scenes);
+        story.setOnFinish(onFinish);
+        storyPanel.addKeyListener(story);
+
+        showScreen(STORY);
+        storyPanel.requestFocusInWindow();
+        story.start();
+    }
+
+    /**
+     * Muestra el gameover y vuelve al menu principal
+     */
+    public void showGameOver() {
+        startStory(StoryData.getGameOver(), () -> showScreen(WELCOME));
+    }
+
+    public void startGame() {
         Agent agent = new Agent(620, 460);
         Zone initialZone = new Zone1BoilerRoom();
 
@@ -34,32 +77,46 @@ public class MainFrame extends JFrame {
         GamePanel gamePanel = new GamePanel(agent, initialZone);
         gamePanel.addKeyListener(keyboard);
 
+        gameContainer.removeAll();
         gameContainer.add(gamePanel, BorderLayout.CENTER);
 
-        setContentPane(panel1);
+        showScreen(GAME);
+        gamePanel.requestFocusInWindow();
 
-        pack();
-        setLocationRelativeTo(null);
-
-        GameLoopThread gameLoop = new GameLoopThread(agent, keyboard, gamePanel, this);
+        gameLoop = new GameLoopThread(agent, keyboard, gamePanel, this);
         gameLoop.start();
     }
 
-    /**
-     * Muestra la pantalla de Game Over con la imagen de la explosion
-     */
-    public void showGameOver() {
-        StoryPanel storyPanel = new StoryPanel();
-        StoryController story = new StoryController(storyPanel, StoryData.getGameOver());
-        storyPanel.addKeyListener(story);
 
-        setContentPane(storyPanel);
-        revalidate();
-        repaint();
+    public MainFrame() {
+        setTitle("Accidente Nuclear");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setResizable(false);
 
-        storyPanel.requestFocusInWindow();
-        story.start();
+        WelcomePanel welcome = new WelcomePanel();
+        InstructionsPanel instructions = new InstructionsPanel();
+        Ranking ranking = new Ranking();
+
+        cards.add(welcome.getPanel1(), WELCOME);
+        cards.add(instructions.getMainPanel(), INSTRUCTIONS);
+        cards.add(ranking.getMainPanel(), RANKING);
+        cards.add(storyPanel, STORY);
+        cards.add(panel1, GAME);
+        cards.setPreferredSize(new Dimension(1280, 760));
+
+        welcome.getStartButton().addActionListener(e -> startStory(StoryData.getIntro(), () -> startGame()));
+        welcome.getInstructionsButton().addActionListener(e -> showScreen(INSTRUCTIONS));
+        welcome.getRankingButton().addActionListener(e -> showScreen(RANKING));
+        welcome.getExitButton().addActionListener(e -> System.exit(0));
+        instructions.getBackButton().addActionListener(e -> showScreen(WELCOME));
+        ranking.getBackButton().addActionListener(e -> showScreen(WELCOME));
+
+        setContentPane(cards);
+        pack();
+        setLocationRelativeTo(null);
+        showScreen(WELCOME);
     }
+
 
     /**
      * Actualiza los textos de la barra superior con los datos del juego
