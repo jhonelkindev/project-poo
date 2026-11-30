@@ -4,6 +4,7 @@ import model.Agent;
 import model.Zone;
 import model.Zone1BoilerRoom;
 import model.Zone2EngineRoom;
+import model.Zone3CoreRoom;
 import view.GamePanel;
 import view.MainFrame;
 
@@ -100,16 +101,24 @@ public class GameLoopThread extends Thread {
             agent.update();
             currentZone.update(agent);
 
-            if (currentZone instanceof Zone1BoilerRoom && keyboard.isNextLevel()) {
-                stopEnemies();
-
-                Zone2EngineRoom zone2 = new Zone2EngineRoom();
-                agent.setPosition(200, 370);
-                gamePanel.setCurrentZone(zone2);
-
-                startEnemies(zone2);
+            if (keyboard.consumeNextLevel()) {
+                if (currentZone instanceof Zone1BoilerRoom) {
+                    changeZone(new Zone2EngineRoom(), 200, 370);
+                } else if (currentZone instanceof Zone2EngineRoom) {
+                    changeZone(new Zone3CoreRoom(), 260, 430);
+                }
             }
         }
+    }
+
+    private void changeZone(Zone zone, int x, int y) {
+        stopEnemies();
+
+        agent.dropPart();
+        agent.setPosition(x, y);
+        gamePanel.setCurrentZone(zone);
+
+        startEnemies(zone);
     }
 
     public void stopLoop() {

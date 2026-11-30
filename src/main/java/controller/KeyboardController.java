@@ -9,6 +9,7 @@ public class KeyboardController extends KeyAdapter {
     private boolean left;
     private boolean right;
     private boolean nextLevel;
+    private boolean nextLevelHeld;
     private boolean action;
     private boolean pickUp;
     private boolean drop;
@@ -25,8 +26,9 @@ public class KeyboardController extends KeyAdapter {
         if (code == KeyEvent.VK_S || code == KeyEvent.VK_DOWN) down = true;
         if (code == KeyEvent.VK_D || code == KeyEvent.VK_RIGHT) right = true;
 
-        if (code == KeyEvent.VK_N) {
+        if (code == KeyEvent.VK_N && !nextLevelHeld) {
             nextLevel = true;
+            nextLevelHeld = true;
         }
 
         if (code == KeyEvent.VK_E) {
@@ -58,7 +60,7 @@ public class KeyboardController extends KeyAdapter {
         if (code == KeyEvent.VK_D || code == KeyEvent.VK_RIGHT) right = false;
 
         if (code == KeyEvent.VK_N) {
-            nextLevel = false;
+            nextLevelHeld = false;
         }
 
         if (code == KeyEvent.VK_E) {
@@ -96,8 +98,10 @@ public class KeyboardController extends KeyAdapter {
     }
 
 
-    public boolean isNextLevel() {
-        return nextLevel;
+    public boolean consumeNextLevel() {
+        boolean pressed = nextLevel;
+        nextLevel = false;
+        return pressed;
     }
 
     public boolean isAction() {
