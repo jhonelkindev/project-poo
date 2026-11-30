@@ -1,6 +1,7 @@
 package controller;
 
 import model.Agent;
+import model.GameResult;
 import model.Zone;
 import model.Zone1BoilerRoom;
 import model.Zone2EngineRoom;
@@ -8,58 +9,158 @@ import model.Zone3CoreRoom;
 import view.GamePanel;
 import view.MainFrame;
 
-import javax.swing.*;
+import javax.swing.SwingUtilities;
 
+/** Actualiza la partida y entrega su resultado cuando termina. */
 public class GameLoopThread extends Thread {
-    private final MainFrame mainFrame;
-    private EnemyThread enemyThread;
-    private Agent agent;
-    private KeyboardController keyboard;
-    private GamePanel gamePanel;
-    private int levelSeconds = 300;
-    private TimeController timer = new TimeController(levelSeconds);
 
-    public GameLoopThread(Agent agent, KeyboardController keyboard, GamePanel gamePanel, MainFrame mainFrame) {
+    private static final int SECONDS_PER_LEVEL = 300;
+
+    private final Agent agent;
+    private final KeyboardController keyboard;
+    private final GamePanel gamePanel;
+    private final MainFrame mainFrame;
+    private final TimeController timer = new TimeController(SECONDS_PER_LEVEL);
+
+    private EnemyThread enemyThread;
+    private int currentLevel = 1;
+    private int previousLevelSeconds;
+
+    /**
+     * @param agent jugador de este intento
+     * @param keyboard controles del jugador
+     * @param gamePanel panel de la zona actual
+     * @param mainFrame ventana que recibe el resultado
+     */
+    public GameLoopThread(Agent agent, KeyboardController keyboard,
+                          GamePanel gamePanel, MainFrame mainFrame) {
         this.agent = agent;
         this.keyboard = keyboard;
         this.gamePanel = gamePanel;
         this.mainFrame = mainFrame;
     }
 
-
+    /** Ejecuta el juego hasta ganar, perder o cerrar la ventana. */
     @Override
     public void run() {
+        boolean completed = false;
+
         try {
             startEnemies(gamePanel.getCurrentZone());
             timer.start();
 
             while (!isInterrupted()) {
-                update();
+                Zone zone = gamePanel.getCurrentZone();
 
-                if (agent.getLives() <= 0) {
-                    SwingUtilities.invokeLater(() -> mainFrame.showGameOver());
-                    break;
+                synchronized (zone) {
+                    if (agent.getLives() <= 0 || timer.isTimerOver()) {
+                        break;
+                    }
+
+                    update(zone);
+                    boolean nextLevelPressed = keyboard.consumeNextLevel();
+
+                    if (zone.isCompleted()) {
+                        timer.stop();
+
+                        if (agent.getLives() <= 0 || timer.isTimerOver()) {
+                            break;
+                        }
+
+                        if (zone instanceof Zone3CoreRoom) {
+                            completed = true;
+                            break;
+                        }
+
+                        if (nextLevelPressed) {
+                            if (zone instanceof Zone1BoilerRoom) {
+                                changeZone(new Zone2EngineRoom(), 200, 370);
+                            } else if (zone instanceof Zone2EngineRoom) {
+                                changeZone(new Zone3CoreRoom(), 260, 430);
+                            }
+                        }
+                    }
                 }
 
                 gamePanel.repaint();
-                SwingUtilities.invokeLater(() -> mainFrame.updateHud(agent, gamePanel.getCurrentZone(), timer));
+
+                SwingUtilities.invokeLater(() ->
+                        mainFrame.updateHud(agent, gamePanel.getCurrentZone(), timer));
+
                 Thread.sleep(16);
             }
+
         } catch (InterruptedException e) {
             interrupt();
         } finally {
-            stopEnemies();
             timer.stop();
+            stopEnemies();
         }
+
+        int totalSeconds = previousLevelSeconds + timer.getSecondsPlayed();
+
+        GameResult result = new GameResult(
+                agent.getPlayerName(), currentLevel, totalSeconds, completed);
+
+        SwingUtilities.invokeLater(() -> mainFrame.finishGame(result));
     }
 
+    /** @param zone zona donde se aplican el movimiento y las acciones */
+    private void update(Zone zone) {
+        int dx = 0;
+        int dy = 0;
+
+        if (keyboard.isUp()) dy--;
+        if (keyboard.isDown()) dy++;
+        if (keyboard.isLeft()) dx--;
+        if (keyboard.isRight()) dx++;
+
+        agent.move(dx, dy, zone);
+
+        if (keyboard.consumePickUp()) zone.pickUp(agent);
+        if (keyboard.consumeDrop()) zone.drop(agent);
+        if (keyboard.isAction()) zone.action(agent);
+
+        if (keyboard.consumeAttack() && !agent.isAttacking()) {
+            agent.startAttack();
+            zone.attack(agent);
+        }
+
+        agent.update();
+        zone.update(agent);
+    }
+
+    /**
+     * Guarda el tiempo de la zona anterior antes de reiniciar el reloj.
+     *
+     * @param nextZone siguiente zona
+     * @param x posicion horizontal de entrada
+     * @param y posicion vertical de entrada
+     */
+    private void changeZone(Zone nextZone, int x, int y) {
+        previousLevelSeconds += timer.getSecondsPlayed();
+
+        stopEnemies();
+        agent.dropPart();
+        agent.setPosition(x, y);
+        gamePanel.setCurrentZone(nextZone);
+
+        currentLevel++;
+        startEnemies(nextZone);
+
+        timer.reset(SECONDS_PER_LEVEL);
+        timer.start();
+    }
+
+    /** @param zone zona cuyos enemigos se van a iniciar */
     private void startEnemies(Zone zone) {
-        if (zone != null && !zone.getEnemies().isEmpty()) {
+        if (!zone.getEnemies().isEmpty()) {
             enemyThread = new EnemyThread(zone.getEnemies(), agent, zone);
             enemyThread.start();
         }
     }
 
+    /** Detiene los enemigos de la zona actual. */
     private void stopEnemies() {
         if (enemyThread != null) {
             enemyThread.stopEnemies();
@@ -67,68 +168,7 @@ public class GameLoopThread extends Thread {
         }
     }
 
-    private void update() {
-        int dx = 0;
-        int dy = 0;
-
-        if (keyboard.isUp()) dy -= 1;
-        if (keyboard.isDown()) dy += 1;
-        if (keyboard.isLeft()) dx -= 1;
-        if (keyboard.isRight()) dx += 1;
-
-        Zone currentZone = gamePanel.getCurrentZone();
-
-        if (currentZone == null) {
-            return;
-        }
-
-        synchronized (currentZone) {
-            agent.move(dx, dy, currentZone);
-
-            if (keyboard.consumePickUp()) {
-                currentZone.pickUp(agent);
-            }
-
-            if (keyboard.consumeDrop()) {
-                currentZone.drop(agent);
-            }
-
-            if (keyboard.isAction()) {
-                currentZone.action(agent);
-            }
-
-            if (keyboard.consumeAttack() && !agent.isAttacking()) {
-                agent.startAttack();
-                currentZone.attack(agent);
-            }
-
-            agent.update();
-            currentZone.update(agent);
-
-            if (currentZone.isCompleted()) {
-                timer.stop();
-            }
-
-            if (keyboard.consumeNextLevel()) {
-                if (currentZone instanceof Zone1BoilerRoom) {
-                    changeZone(new Zone2EngineRoom(), 200, 370);
-                } else if (currentZone instanceof Zone2EngineRoom) {
-                    changeZone(new Zone3CoreRoom(), 260, 430);
-                }
-            }
-        }
-    }
-
-    private void changeZone(Zone zone, int x, int y) {
-        stopEnemies();
-        agent.dropPart();
-        agent.setPosition(x, y);
-        gamePanel.setCurrentZone(zone);
-        startEnemies(zone);
-        timer.reset(levelSeconds);
-        timer.start();
-    }
-
+    /** Termina el hilo para registrar el intento al cerrar la ventana. */
     public void stopLoop() {
         interrupt();
     }

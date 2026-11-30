@@ -1,130 +1,82 @@
 package controller;
 
-import javax.swing.*;
+import javax.swing.Timer;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-/**
- * Clase que permite a traves del timer implementar un cronometro
- * para los niveles.
- *
- * @author Mariana Ocampo
- * @version 1.0
- */
+/** Controla el tiempo jugado y la cuenta regresiva de una zona. */
 public class TimeController implements ActionListener {
-    /**
-     * Timer que nos permite crear los cronometros de los niveles
-     */
-    private Timer timer;
-    /**
-     * segundos iniales
-     */
-    private int initialSeconds;
-    /**
-     * segundos que quedan o faltan
-     */
-    private int secondsLeft;
-    /**
-     * boolean que devuelve si ya acabo el tiempo
-     */
-    private boolean timerOver;
 
-    /**
-     * crea el cronometro con el tiempo del nivel
-     *
-     * @param initialSeconds tiempo en el que empieza el cronometro
-     */
+    private final Timer timer = new Timer(1000, this);
+    private int initialSeconds;
+    private long startNanos;
+    private long elapsedNanos;
+
+    /** @param initialSeconds segundos disponibles para la zona */
     public TimeController(int initialSeconds) {
-        this.initialSeconds = initialSeconds;
-        this.secondsLeft = initialSeconds;
-        this.timerOver = false;
-        this.timer = new Timer(1000, this);
+        reset(initialSeconds);
     }
 
-    /**
-     * Implementa el metodo de ActionListener.
-     * Se ejecuta cada segundo: resta un segundo y,
-     * si llega a 0, marca que se acabó el tiempo y detiene el cronómetro
-     *
-     * @param e the event to be processed
-     */
+    /** @param event evento del timer de Swing */
     @Override
-    public void actionPerformed(ActionEvent e) {
-        secondsLeft--;
-        if (secondsLeft <= 0) {
-            secondsLeft = 0;
-            timerOver = true;
+    public synchronized void actionPerformed(ActionEvent event) {
+        if (isTimerOver()) {
+            stop();
+        }
+    }
+
+    /** Inicia o reanuda el reloj. */
+    public synchronized void start() {
+        if (!timer.isRunning() && getSecondsLeft() > 0) {
+            startNanos = System.nanoTime();
+            timer.start();
+        }
+    }
+
+    /** Detiene el reloj y conserva el tiempo jugado en la zona. */
+    public synchronized void stop() {
+        if (timer.isRunning()) {
+            elapsedNanos += System.nanoTime() - startNanos;
             timer.stop();
         }
     }
 
-
-    /**
-     * Iniciar el cronometro
-     */
-    public void start() {
-        timer.start();
-    }
-
-    /**
-     * Detener el cronometro
-     */
-    public void stop() {
+    /** @param seconds tiempo disponible al iniciar la siguiente zona */
+    public synchronized void reset(int seconds) {
         timer.stop();
+        initialSeconds = Math.max(0, seconds);
+        elapsedNanos = 0;
     }
 
-    /**
-     * Reiniciar el cronometro con nuevo tiempo, no lo empieza
-     *
-     * @param seconds segundos con los que empieza de nuevo
-     */
-    public void reset(int seconds) {
-        timer.stop();
-        initialSeconds = seconds;
-        secondsLeft = seconds;
-        timerOver = false;
+    /** @return segundos jugados en esta zona */
+    public synchronized int getSecondsPlayed() {
+        long totalNanos = elapsedNanos;
+
+        if (timer.isRunning()) {
+            totalNanos += System.nanoTime() - startNanos;
+        }
+
+        return (int) Math.min(initialSeconds, totalNanos / 1_000_000_000L);
     }
 
-    /**
-     *
-     * @return se acabo el tiempo?
-     */
-    public boolean isTimerOver() {
-        return timerOver;
+    /** @return segundos que quedan en la zona */
+    public synchronized int getSecondsLeft() {
+        return initialSeconds - getSecondsPlayed();
     }
 
-    /**
-     *
-     * @return cuantos segundos quedan
-     */
-    public int getSecondsLeft() {
-        return secondsLeft;
+    /** @return true cuando se acaba el tiempo */
+    public synchronized boolean isTimerOver() {
+        return getSecondsLeft() == 0;
     }
 
-    /**
-     *
-     * @return tiempo en el que inicia el timer
-     */
-    public int getInitialSeconds() {
+    /** @return tiempo inicial de la zona */
+    public synchronized int getInitialSeconds() {
         return initialSeconds;
     }
 
-    /**
-     *
-     * @return el tiempo jugado
-     */
-    public int getSecondsPlayed() {
-        return initialSeconds - secondsLeft;
+    /** @return cuenta regresiva en formato MM:SS */
+    public synchronized String getCronTime() {
+        int remaining = getSecondsLeft();
+        return String.format("%02d:%02d", remaining / 60, remaining % 60);
     }
-
-    /**
-     *
-     * @return el cronometro escrito con formato
-     */
-    public String getCronTime() {
-        int minutes = secondsLeft / 60;
-        int seconds = secondsLeft % 60;
-        return String.format("%02d:%02d", minutes, seconds);
-    }
-
 }

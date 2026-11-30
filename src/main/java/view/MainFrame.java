@@ -5,17 +5,25 @@ import controller.KeyboardController;
 import controller.StoryController;
 import controller.TimeController;
 import model.Agent;
+import model.GameResult;
 import model.Part;
+import model.ScoreManager;
 import model.StoryData;
 import model.StoryScene;
 import model.Zone;
 import model.Zone1BoilerRoom;
+import model.Zone3CoreRoom;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.io.IOException;
+import java.util.List;
 
-
+/** Conecta el menu, la partida, las cinematicas y el historial. */
 public class MainFrame extends JFrame {
+
     private JPanel panel1;
     private JPanel hudPanel;
     private JPanel gameContainer;
@@ -26,100 +34,38 @@ public class MainFrame extends JFrame {
     private JLabel timeLabel;
     private JLabel playerLabel;
 
-    /**
-     * Nombres de las pantallas que aparecen en el juego
-     */
     public static final String WELCOME = "WELCOME";
-    public static final String INSTRUCTIONS = "INSTRUCTIONES";
+    public static final String INSTRUCTIONS = "INSTRUCTIONS";
     public static final String RANKING = "RANKING";
     public static final String STORY = "STORY";
     public static final String GAME = "GAME";
 
-    private CardLayout cardLayout = new CardLayout();
-    private JPanel cards = new JPanel(cardLayout);
-    private StoryPanel storyPanel = new StoryPanel();
+    private final CardLayout cardLayout = new CardLayout();
+    private final JPanel cards = new JPanel(cardLayout);
+    private final StoryPanel storyPanel = new StoryPanel();
+    private final Ranking ranking = new Ranking();
+    private final ScoreManager scoreManager = new ScoreManager();
+
     private StoryController story;
     private GameLoopThread gameLoop;
-    private String playerName;
+    private String playerName = "Agente";
+    private boolean closing;
 
-    /**
-     * Muestra una pantalla del juego
-     *
-     * @param name nombre de la carta
-     *
-     */
-    public void showScreen(String name) {
-        cardLayout.show(cards, name);
-    }
-
-    /**
-     * Muestra los paneles de la historia y cuando
-     * el jugador termina lo lleva a un nivel
-     *
-     * @param scenes   paneles de historia
-     * @param onFinish que hace cuando se acaba la historia
-     */
-    public void startStory(StoryScene[] scenes, Runnable onFinish) {
-        if (story != null) {
-            storyPanel.removeKeyListener(story);
-        }
-        story = new StoryController(storyPanel, scenes);
-        story.setOnFinish(onFinish);
-        storyPanel.addKeyListener(story);
-
-        showScreen(STORY);
-        storyPanel.requestFocusInWindow();
-        story.start();
-    }
-
-    /**
-     * Muestra el gameover y vuelve al menu principal
-     */
-    public void showGameOver() {
-        startStory(StoryData.getGameOver(), () -> showScreen(WELCOME));
-    }
-
-    /**
-     * Pide el nombre del jugador y empieza la historia
-     */
-    private void askPlayerName() {
-        playerName = JOptionPane.showInputDialog(this, "Ingrese su nombre");
-
-        if (playerName != null && !playerName.isEmpty()) {
-            startStory(StoryData.getIntro(), () -> startGame());
-        } else {
-            JOptionPane.showMessageDialog(this, "Debe ingresar un nombre");
-        }
-    }
-
-    public void startGame() {
-        Agent agent = new Agent(620, 460);
-        agent.setPlayerName(playerName);
-        Zone initialZone = new Zone1BoilerRoom();
-
-        KeyboardController keyboard = new KeyboardController();
-        GamePanel gamePanel = new GamePanel(agent, initialZone);
-        gamePanel.addKeyListener(keyboard);
-
-        gameContainer.removeAll();
-        gameContainer.add(gamePanel, BorderLayout.CENTER);
-
-        showScreen(GAME);
-        gamePanel.requestFocusInWindow();
-
-        gameLoop = new GameLoopThread(agent, keyboard, gamePanel, this);
-        gameLoop.start();
-    }
-
-
+    /** Prepara las pantallas y los botones del menu. */
     public MainFrame() {
         setTitle("Accidente Nuclear");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         setResizable(false);
+
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent event) {
+                requestExit();
+            }
+        });
 
         WelcomePanel welcome = new WelcomePanel();
         InstructionsPanel instructions = new InstructionsPanel();
-        Ranking ranking = new Ranking();
 
         cards.add(welcome.getPanel1(), WELCOME);
         cards.add(instructions.getMainPanel(), INSTRUCTIONS);
@@ -131,44 +77,165 @@ public class MainFrame extends JFrame {
         welcome.getStartButton().addActionListener(e -> askPlayerName());
         welcome.getInstructionsButton().addActionListener(e -> showScreen(INSTRUCTIONS));
         welcome.getRankingButton().addActionListener(e -> showScreen(RANKING));
-        welcome.getExitButton().addActionListener(e -> System.exit(0));
         instructions.getBackButton().addActionListener(e -> showScreen(WELCOME));
         ranking.getBackButton().addActionListener(e -> showScreen(WELCOME));
 
+        // WelcomePanel ya configura su boton Salir.
         setContentPane(cards);
         pack();
         setLocationRelativeTo(null);
         showScreen(WELCOME);
     }
 
+    /** @param name pantalla que se va a mostrar */
+    public void showScreen(String name) {
+        if (RANKING.equals(name)) {
+            try {
+                List<GameResult> history = scoreManager.loadHistory();
+                ranking.showResults(history, scoreManager.getTop3(history));
+            } catch (IOException e) {
+                ranking.showResults(List.of(), List.of());
+                JOptionPane.showMessageDialog(this,
+                        "No se pudo leer el historial.\n" + e.getMessage());
+            }
+        }
+
+        cardLayout.show(cards, name);
+    }
 
     /**
-     * Actualiza los textos de la barra superior con los datos del juego
+     * @param scenes escenas que se van a mostrar
+     * @param onFinish accion al terminar la cinematica
+     */
+    public void startStory(StoryScene[] scenes, Runnable onFinish) {
+        if (story != null) {
+            storyPanel.removeKeyListener(story);
+        }
+
+        story = new StoryController(storyPanel, scenes);
+        story.setOnFinish(onFinish);
+        storyPanel.addKeyListener(story);
+
+        showScreen(STORY);
+        storyPanel.requestFocusInWindow();
+        story.start();
+    }
+
+    /** Muestra la derrota y despues abre el ranking. */
+    public void showGameOver() {
+        startStory(StoryData.getGameOver(), () -> showScreen(RANKING));
+    }
+
+    /** Pide el nombre antes de empezar el intento. */
+    private void askPlayerName() {
+        String name = JOptionPane.showInputDialog(this, "Ingrese su nombre");
+
+        if (name == null) {
+            return;
+        }
+
+        if (name.isBlank()) {
+            JOptionPane.showMessageDialog(this, "Debe ingresar un nombre");
+            return;
+        }
+
+        playerName = name.strip();
+        startStory(StoryData.getIntro(), this::startGame);
+    }
+
+    /** Crea un jugador y un hilo nuevos para cada partida. */
+    public void startGame() {
+        if (gameLoop != null) {
+            return;
+        }
+
+        Agent agent = new Agent(620, 460);
+        agent.setPlayerName(playerName);
+
+        KeyboardController keyboard = new KeyboardController();
+        GamePanel gamePanel = new GamePanel(agent, new Zone1BoilerRoom());
+        gamePanel.addKeyListener(keyboard);
+
+        gameContainer.removeAll();
+        gameContainer.add(gamePanel, BorderLayout.CENTER);
+        gameContainer.revalidate();
+
+        showScreen(GAME);
+        gamePanel.requestFocusInWindow();
+
+        gameLoop = new GameLoopThread(agent, keyboard, gamePanel, this);
+        gameLoop.start();
+    }
+
+    /**
+     * Guarda el intento antes de mostrar el final o cerrar la ventana.
      *
-     * @param agent jugador
-     * @param zone  zona actual
+     * @param result resultado entregado por el hilo del juego
+     */
+    public void finishGame(GameResult result) {
+        gameLoop = null;
+
+        while (true) {
+            try {
+                scoreManager.saveResult(result);
+                break;
+            } catch (IOException e) {
+                int choice = JOptionPane.showConfirmDialog(this,
+                        "No se pudo guardar la partida.\n" + e.getMessage()
+                                + "\n¿Reintentar?",
+                        "Historial", JOptionPane.YES_NO_OPTION);
+
+                if (choice != JOptionPane.YES_OPTION) {
+                    break;
+                }
+            }
+        }
+
+        if (closing) {
+            dispose();
+        } else if (result.isCompleted()) {
+            startStory(StoryData.getEnding(), () -> showScreen(RANKING));
+        } else {
+            showGameOver();
+        }
+    }
+
+    /** Espera el resultado si se cierra la ventana durante la partida. */
+    private void requestExit() {
+        if (gameLoop == null) {
+            dispose();
+        } else {
+            closing = true;
+            gameLoop.stopLoop();
+        }
+    }
+
+    /**
+     * @param agent jugador actual
+     * @param zone zona actual
+     * @param timer reloj de la zona
      */
     public void updateHud(Agent agent, Zone zone, TimeController timer) {
         zoneLabel.setText(zone.getZoneName());
-        livesLabel.setText("Vidas: " + agent.getLives());
-        objectivesLabel.setText(zone.getObjectiveText());
-        timeLabel.setText("Tiempo: " + timer.getCronTime());
-        zoneLabel.setText(zone.getZoneName());
         playerLabel.setText("Jugador: " + agent.getPlayerName());
+        timeLabel.setText("Tiempo: " + timer.getCronTime());
 
-        if (agent.isHurt()) {
-            livesLabel.setForeground(Color.RED);
+        livesLabel.setText("Vidas: " + agent.getLives());
+        livesLabel.setForeground(agent.isHurt() ? Color.RED : Color.BLACK);
+
+        if (zone.isCompleted() && !(zone instanceof Zone3CoreRoom)) {
+            objectivesLabel.setText("Nivel completado. Pulsa N para avanzar.");
         } else {
-            livesLabel.setForeground(Color.BLACK);
+            objectivesLabel.setText(zone.getObjectiveText());
         }
 
         Part part = agent.getCarriedPart();
+
         if (part == null) {
             carryingLabel.setText("Llevas: nada");
-        } else if (part.isClean()) {
-            carryingLabel.setText("Llevas: " + part.getType() + " (limpia)");
         } else {
-            carryingLabel.setText("Llevas: " + part.getType() + " (sucia)");
+            carryingLabel.setText("Llevas: " + part.getType()
+                    + (part.isClean() ? " (limpia)" : " (sucia)"));
         }
     }
 }
