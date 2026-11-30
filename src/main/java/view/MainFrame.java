@@ -24,6 +24,7 @@ public class MainFrame extends JFrame {
     private JLabel objectivesLabel;
     private JLabel carryingLabel;
     private JLabel timeLabel;
+    private JLabel playerLabel;
 
     /**
      * Nombres de las pantallas que aparecen en el juego
@@ -39,6 +40,7 @@ public class MainFrame extends JFrame {
     private StoryPanel storyPanel = new StoryPanel();
     private StoryController story;
     private GameLoopThread gameLoop;
+    private String playerName;
 
     /**
      * Muestra una pantalla del juego
@@ -77,8 +79,22 @@ public class MainFrame extends JFrame {
         startStory(StoryData.getGameOver(), () -> showScreen(WELCOME));
     }
 
+    /**
+     * Pide el nombre del jugador y empieza la historia
+     */
+    private void askPlayerName() {
+        playerName = JOptionPane.showInputDialog(this, "Ingrese su nombre");
+
+        if (playerName != null && !playerName.isEmpty()) {
+            startStory(StoryData.getIntro(), () -> startGame());
+        } else {
+            JOptionPane.showMessageDialog(this, "Debe ingresar un nombre");
+        }
+    }
+
     public void startGame() {
         Agent agent = new Agent(620, 460);
+        agent.setPlayerName(playerName);
         Zone initialZone = new Zone1BoilerRoom();
 
         KeyboardController keyboard = new KeyboardController();
@@ -112,7 +128,7 @@ public class MainFrame extends JFrame {
         cards.add(panel1, GAME);
         cards.setPreferredSize(new Dimension(1280, 760));
 
-        welcome.getStartButton().addActionListener(e -> startStory(StoryData.getIntro(), () -> startGame()));
+        welcome.getStartButton().addActionListener(e -> askPlayerName());
         welcome.getInstructionsButton().addActionListener(e -> showScreen(INSTRUCTIONS));
         welcome.getRankingButton().addActionListener(e -> showScreen(RANKING));
         welcome.getExitButton().addActionListener(e -> System.exit(0));
@@ -137,6 +153,8 @@ public class MainFrame extends JFrame {
         livesLabel.setText("Vidas: " + agent.getLives());
         objectivesLabel.setText(zone.getObjectiveText());
         timeLabel.setText("Tiempo: " + timer.getCronTime());
+        zoneLabel.setText(zone.getZoneName());
+        playerLabel.setText("Jugador: " + agent.getPlayerName());
 
         if (agent.isHurt()) {
             livesLabel.setForeground(Color.RED);
