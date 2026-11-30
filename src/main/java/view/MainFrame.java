@@ -3,10 +3,17 @@ package view;
 import controller.GameLoopThread;
 import controller.KeyboardController;
 import controller.StoryController;
-import model.*;
+import controller.TimeController;
+import model.Agent;
+import model.Part;
+import model.StoryData;
+import model.StoryScene;
+import model.Zone;
+import model.Zone1BoilerRoom;
 
 import javax.swing.*;
 import java.awt.*;
+
 
 public class MainFrame extends JFrame {
     private JPanel panel1;
@@ -16,6 +23,7 @@ public class MainFrame extends JFrame {
     private JLabel livesLabel;
     private JLabel objectivesLabel;
     private JLabel carryingLabel;
+    private JLabel timeLabel;
 
     /**
      * Nombres de las pantallas que aparecen en el juego
@@ -124,10 +132,11 @@ public class MainFrame extends JFrame {
      * @param agent jugador
      * @param zone  zona actual
      */
-    public void updateHud(Agent agent, Zone zone) {
+    public void updateHud(Agent agent, Zone zone, TimeController timer) {
         zoneLabel.setText(zone.getZoneName());
         livesLabel.setText("Vidas: " + agent.getLives());
         objectivesLabel.setText(zone.getObjectiveText());
+        timeLabel.setText("Tiempo: " + timer.getCronTime());
 
         if (agent.isHurt()) {
             livesLabel.setForeground(Color.RED);

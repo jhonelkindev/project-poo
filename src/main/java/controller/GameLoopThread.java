@@ -16,6 +16,8 @@ public class GameLoopThread extends Thread {
     private Agent agent;
     private KeyboardController keyboard;
     private GamePanel gamePanel;
+    private int levelSeconds = 300;
+    private TimeController timer = new TimeController(levelSeconds);
 
     public GameLoopThread(Agent agent, KeyboardController keyboard, GamePanel gamePanel, MainFrame mainFrame) {
         this.agent = agent;
@@ -29,6 +31,7 @@ public class GameLoopThread extends Thread {
     public void run() {
         try {
             startEnemies(gamePanel.getCurrentZone());
+            timer.start();
 
             while (!isInterrupted()) {
                 update();
@@ -39,13 +42,14 @@ public class GameLoopThread extends Thread {
                 }
 
                 gamePanel.repaint();
-                SwingUtilities.invokeLater(() -> mainFrame.updateHud(agent, gamePanel.getCurrentZone()));
+                SwingUtilities.invokeLater(() -> mainFrame.updateHud(agent, gamePanel.getCurrentZone(), timer));
                 Thread.sleep(16);
             }
         } catch (InterruptedException e) {
             interrupt();
         } finally {
             stopEnemies();
+            timer.stop();
         }
     }
 
@@ -101,6 +105,10 @@ public class GameLoopThread extends Thread {
             agent.update();
             currentZone.update(agent);
 
+            if (currentZone.isCompleted()) {
+                timer.stop();
+            }
+
             if (keyboard.consumeNextLevel()) {
                 if (currentZone instanceof Zone1BoilerRoom) {
                     changeZone(new Zone2EngineRoom(), 200, 370);
@@ -113,12 +121,12 @@ public class GameLoopThread extends Thread {
 
     private void changeZone(Zone zone, int x, int y) {
         stopEnemies();
-
         agent.dropPart();
         agent.setPosition(x, y);
         gamePanel.setCurrentZone(zone);
-
         startEnemies(zone);
+        timer.reset(levelSeconds);
+        timer.start();
     }
 
     public void stopLoop() {

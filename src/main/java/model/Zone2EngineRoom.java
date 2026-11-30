@@ -407,7 +407,7 @@ public class Zone2EngineRoom extends Zone {
 
     @Override
     public boolean isCompleted() {
-        return false;
+        return installedNuts == 6 && installedCables == 4;
     }
 
     @Override
