@@ -530,8 +530,7 @@ public class Zone3CoreRoom extends Zone {
     public void draw(Graphics graphics, Agent agent) {
         drawBackground(graphics);
         drawDecorations(graphics);
-        drawObjectives(graphics);
-        drawZoneName(graphics);
+        drawMessages(graphics);
     }
 
     @Override
@@ -540,10 +539,11 @@ public class Zone3CoreRoom extends Zone {
         drawDecorationsWithAgent(graphics, agent, drawAgent);
         drawCarriedRods(graphics, agent);
         drawProgress(graphics);
-        drawZoneName(graphics);
-        drawObjectives(graphics);
         doctor.draw(graphics);
-        drawLives(graphics, agent);
+        drawMessages(graphics);
+        drawMachineLabels(graphics, agent);
+
+
     }
 
     /**
@@ -597,19 +597,139 @@ public class Zone3CoreRoom extends Zone {
     }
 
     /**
-     * Muestra las vidas del usuario
+     * Escribe de manera intuitiva para el jugador lo que debe hacer cuando
+     * se aproxima a una maquina y tambien el nombre de las maquinas
      *
      * @param graphics pincel
      * @param agent    jugador
      */
-    private void drawLives(Graphics graphics, Agent agent) {
-        if (agent.isHurt()) {
-            graphics.setColor(Color.RED);
-        } else {
-            graphics.setColor(Color.WHITE);
+    private void drawMachineLabels(Graphics graphics, Agent agent) {
+        String coreHint = null;
+        if (isNear(agent, core) && insertedRods < rodOrder.size()) {
+            if (locking) {
+                coreHint = "Presiona E tres veces (" + lockPresses + "/3)";
+
+            } else if (hasRodOfTurn()) {
+                coreHint = "Mantén E para insertar";
+            } else if (carriedRod != -1) {
+                coreHint = "No es esa barra, devuelvela con Q";
+            } else {
+                coreHint = "Trae la barra " + ROD_COLORS[rodOrder.get(insertedRods)];
+            }
         }
-        graphics.setFont(new Font("Arial", Font.BOLD, 16));
-        graphics.drawString("Vidas: " + agent.getLives(), 20, 65);
+        drawLabel(graphics, "NUCLEO", coreHint, core);
+
+        for (int i = 0; i < dispensers.length; i++) {
+            String hint = null;
+            if (isNear(agent, dispensers[i])) {
+                if (emptyDispensers[i] && carriedRod == i) {
+                    hint = "Q para devolver la barra";
+                } else if (emptyDispensers[i]) {
+                    hint = "Vacio";
+                } else if (carriedRod != -1) {
+                    hint = "Solo una barra a la vez";
+                } else {
+                    hint = "Mantén E para sacarla";
+                }
+            }
+            drawLabel(graphics, "BARRA " + ROD_COLORS[i].toUpperCase(), hint, dispensers[i]);
+        }
+        for (int i = 0; i < valves.length; i++) {
+            String hint = null;
+            if (isNear(agent, valves[i])) {
+                if (openValves[i]) {
+                    hint = "Abierta";
+                } else {
+                    hint = "Mantén E para abrir";
+                }
+            }
+            drawLabel(graphics, "VÁLVULA", hint, valves[i]);
+        }
+        for (int i = 0; i < consoles.length; i++) {
+            String hint = null;
+            if (isNear(agent, consoles[i])) {
+                if (usedConsoles[i]) {
+                    hint = "Sin energia, busca otra ";
+                } else {
+                    hint = "Manten E para aturdir al Dr.Uranio";
+                }
+            }
+            drawLabel(graphics, "CONSOLA", hint, consoles[i]);
+        }
+
+    }
+
+    /**
+     * Escribe la pista encima del objeto que la brinda
+     *
+     * @param graphics pincel
+     * @param title    nombre de la maquina
+     * @param hint     que debe hacer el jugador
+     * @param area     espacio que ocupa la maquina
+     */
+    private void drawLabel(Graphics graphics, String title, String hint, Rectangle area) {
+        graphics.setFont(new Font("Arial", Font.BOLD, 14));
+        FontMetrics metrics = graphics.getFontMetrics();
+        int centerX = area.x + area.width / 2;
+
+        graphics.setColor(Color.WHITE);
+        graphics.drawString(title, centerX - metrics.stringWidth(title) / 2, area.y - 20);
+
+        if (hint != null) {
+            graphics.setColor(Color.YELLOW);
+            graphics.drawString(hint, centerX - metrics.stringWidth(hint) / 2, area.y - 6);
+        }
+    }
+
+    /**
+     * Muestra los avisos en rojo y el mensaje de victoria
+     *
+     * @param graphics pincel
+     */
+    private void drawMessages(Graphics graphics) {
+        if (!message.isEmpty()) {
+            graphics.setColor(Color.RED);
+            graphics.setFont(new Font("Arial", Font.BOLD, 16));
+            FontMetrics metrics = graphics.getFontMetrics();
+            graphics.drawString(message, 640 - metrics.stringWidth(message) / 2, 30);
+        }
+        if (isCompleted()) {
+            graphics.setColor(Color.GREEN);
+            graphics.setFont(new Font("Arial", Font.BOLD, 32));
+            graphics.drawString("REACTOR ESTABILIZADO", 460, 120);
+        }
+    }
+
+    /**
+     * Recibe el orden aleatorio en el que entran las barras
+     *
+     * @return orden de las barras
+     */
+    private String getOrderText() {
+        String order = "";
+        for (int i = 0; i < rodOrder.size(); i++) {
+            order += ROD_COLORS[rodOrder.get(i)];
+            if (i < rodOrder.size() - 1) {
+                order += " -> ";
+            }
+        }
+        return order;
+    }
+
+    /**
+     * Texto con el avance del nivel para completarlo
+     *
+     * @return barras, orden, valvulas y la barra que lleva el jugador
+     */
+    @Override
+    public String getObjectiveText() {
+        String carrying = "nada";
+        if (carriedRod != -1) {
+            carrying = "barra " + ROD_COLORS[carriedRod];
+        }
+        return " Barras: " + insertedRods + "/3 (" + getOrderText() + ")" +
+                " Válvulas: " + openedValves + "/3" +
+                " Llevas: " + carrying;
     }
 
     /**
@@ -618,42 +738,6 @@ public class Zone3CoreRoom extends Zone {
      *
      * @param graphics pincel
      */
-    private void drawZoneName(Graphics graphics) {
-        graphics.setColor(Color.WHITE);
-        graphics.setFont(new Font("Arial", Font.BOLD, 16));
-        graphics.drawString("ZONA 3- Núcleo del Reactor", 20, 40);
-    }
-
-    /**
-     * Muestra las barras instaladas
-     *
-     * @param graphics pincel
-     */
-    private void drawObjectives(Graphics graphics) {
-        String order = "";
-        for (int i = 0; i < rodOrder.size(); i++) {
-            order += ROD_COLORS[rodOrder.get(i)];
-            if (i < rodOrder.size() - 1) {
-                order += " -> ";
-            }
-        }
-        String text = "Barras: " + insertedRods + "/3"
-                + " | Orden: " + order
-                + " | Valvulas: " + openedValves + "/3"
-                + " | Cargando: " + (carriedRod == -1 ? "nada" : ROD_COLORS[carriedRod]);
-        graphics.setColor(Color.WHITE);
-        graphics.setFont(new Font("Arial", Font.BOLD, 16));
-        graphics.drawString(text, 380, 40);
-        if (!message.isEmpty()) {
-            graphics.setColor(Color.RED);
-            graphics.drawString(message, 380, 62);
-        }
-        if (isCompleted()) {
-            graphics.setColor(Color.GREEN);
-            graphics.setFont(new Font("Arial", Font.BOLD, 32));
-            graphics.drawString("REACTOR ESTABILIZADO", 460, 120);
-        }
-    }
 
 
     /**
