@@ -131,11 +131,13 @@ public class Zone3CoreRoom extends Zone {
         loadImages();
         placedMachines();
         placedValves();
+        placeDecorations();
+        placeConsoles();
         sortDecorationsByDepth();
         chooseRodOrder();
         enemies.add(doctor);
-        placeDecorations();
-        placeConsoles();
+        placeSupplies();
+
 
     }
 
@@ -435,6 +437,63 @@ public class Zone3CoreRoom extends Zone {
     }
 
     /**
+     *
+     */
+    private void placeSupplies() {
+        List<Point> spots = new ArrayList<>(List.of(
+                new Point(470, 300), new Point(800, 330),
+                new Point(430, 560), new Point(860, 460)
+        ));
+
+        Collections.shuffle(spots);
+        Point iodine = spots.get(0);
+        Point suit = spots.get(1);
+
+        gameObjects.add(new BoilerRoomSupply(iodine.x, iodine.y, BoilerRoomSupply.Type.IODINE));
+        gameObjects.add(new BoilerRoomSupply(suit.x, suit.y, BoilerRoomSupply.Type.LEAD_SUIT));
+
+    }
+
+    /**
+     * Recoge con F los powerups: pastilla de yodo y traje de plomo
+     *
+     * @param agent jugador
+     */
+    @Override
+    public void pickUp(Agent agent) {
+        Rectangle reach = new Rectangle(agent.getX() - 20, agent.getY() - 20,
+                agent.getWidth() + 40, agent.getHeight() + 40);
+
+        for (GameObject item : gameObjects) {
+            if (item.isCollected()) {
+                continue;
+            }
+            if (item instanceof BoilerRoomSupply supply && !supply.canUse(agent)) {
+                continue;
+            }
+            if (reach.intersects(item.getBounds())) {
+                item.setCollected(true);
+                item.applyEffect(agent);
+                return;
+            }
+        }
+    }
+
+    /**
+     * Dibuja los powerups
+     *
+     * @param graphics pincel
+     */
+    private void drawSupplies(Graphics graphics) {
+        for (GameObject item : gameObjects) {
+            if (!item.isCollected()) {
+                item.draw(graphics);
+            }
+        }
+    }
+
+    /**
+     *
      * Devuelve la barra con Q para que el jugador la lleve de vuelta a su dispensador si
      * se equivocó de color
      *
@@ -536,6 +595,7 @@ public class Zone3CoreRoom extends Zone {
     @Override
     public void drawScene(Graphics graphics, Agent agent, Runnable drawAgent) {
         drawBackground(graphics);
+        drawSupplies(graphics);
         drawDecorationsWithAgent(graphics, agent, drawAgent);
         drawCarriedRods(graphics, agent);
         drawProgress(graphics);
