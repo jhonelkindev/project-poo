@@ -175,7 +175,7 @@ public class InstructionsPanel {
                         "Soltar: Q / B\n" +
                         "Atacar: Espacio / Y\n" +
                         "Siguiente nivel: N / Start\n\n" +
-                        "PAUSE: ESC\n\n" +
+                        "Pausa: ESC\n\n" +
                         "MENU CON GAMEPAD\n" +
                         "Cruz: moverse   A: entrar   B: volver\n\n" +
                         "Solo llevas 1 pieza y caminas mas lento.\n" +
@@ -222,7 +222,6 @@ public class InstructionsPanel {
     private void showLevel3() {
         showSection("TRAINING: NIVEL 3",
                 "ZONA 3 - REACTOR\n\n" +
-                        "JEFE FINAL: DR. URANIO\n" +
                         "JEFE FINAL: DR. URANIO\n" +
                         "Lanza proyectiles radiactivos.\n" +
                         "Usa las consolas (E) para aturdirlo.\n\n" +

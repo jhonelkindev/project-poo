@@ -158,7 +158,7 @@ public class MainFrame extends JFrame {
         }
 
         playerName = name.strip();
-        startStory(StoryData.getIntro(), this::startGame);
+        startStory(StoryData.getIntro(playerName), this::startGame);
     }
 
     /**
@@ -217,7 +217,7 @@ public class MainFrame extends JFrame {
             menu.stop();
             dispose();
         } else if (result.isCompleted()) {
-            startStory(StoryData.getEnding(), () -> showScreen(RANKING));
+            startStory(StoryData.getEnding(playerName), () -> showScreen(RANKING));
         } else {
             showGameOver();
         }
@@ -279,7 +279,7 @@ public class MainFrame extends JFrame {
      * @param timer reloj de la zona
      */
     public void updateHud(Agent agent, Zone zone, TimeController timer) {
-        zoneLabel.setText(zone.getZoneName() + " (ESC: pausa");
+        zoneLabel.setText(zone.getZoneName() + "    (ESC: pausa)");
         playerLabel.setText("Jugador: " + agent.getPlayerName());
         timeLabel.setText("Tiempo: " + timer.getCronTime());
 
