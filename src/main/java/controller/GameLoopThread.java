@@ -93,6 +93,9 @@ public class GameLoopThread extends Thread {
                             changeZone(new Zone2EngineRoom(), 200, 370);
                         } else if (zone instanceof Zone2EngineRoom) {
                             changeZone(new Zone3CoreRoom(), 260, 430);
+                        } else if (zone instanceof Zone3CoreRoom) {
+                            completed = true;
+                            break;
                         }
                     }
                 }
