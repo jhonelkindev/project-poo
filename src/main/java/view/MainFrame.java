@@ -2,6 +2,7 @@ package view;
 
 import controller.GameLoopThread;
 import controller.KeyboardController;
+import controller.MenuController;
 import controller.StoryController;
 import controller.TimeController;
 import model.Agent;
@@ -21,7 +22,9 @@ import java.awt.event.WindowEvent;
 import java.io.IOException;
 import java.util.List;
 
-/** Conecta el menu, la partida, las cinematicas y el historial. */
+/**
+ * Conecta el menu, la partida, las cinematicas y el historial.
+ */
 public class MainFrame extends JFrame {
 
     private JPanel panel1;
@@ -50,8 +53,11 @@ public class MainFrame extends JFrame {
     private GameLoopThread gameLoop;
     private String playerName = "Agente";
     private boolean closing;
+    private final MenuController menu = new MenuController(this);
 
-    /** Prepara las pantallas y los botones del menu. */
+    /**
+     * Prepara las pantallas y los botones del menu.
+     */
     public MainFrame() {
         setTitle("Accidente Nuclear");
         setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
@@ -85,9 +91,12 @@ public class MainFrame extends JFrame {
         pack();
         setLocationRelativeTo(null);
         showScreen(WELCOME);
+        menu.start();
     }
 
-    /** @param name pantalla que se va a mostrar */
+    /**
+     * @param name pantalla que se va a mostrar
+     */
     public void showScreen(String name) {
         if (RANKING.equals(name)) {
             try {
@@ -101,10 +110,20 @@ public class MainFrame extends JFrame {
         }
 
         cardLayout.show(cards, name);
+        cards.transferFocus();
     }
 
     /**
-     * @param scenes escenas que se van a mostrar
+     * Avanza la historia
+     */
+    public void nextStory() {
+        if (story != null) {
+            story.next();
+        }
+    }
+
+    /**
+     * @param scenes   escenas que se van a mostrar
      * @param onFinish accion al terminar la cinematica
      */
     public void startStory(StoryScene[] scenes, Runnable onFinish) {
@@ -121,12 +140,16 @@ public class MainFrame extends JFrame {
         story.start();
     }
 
-    /** Muestra la derrota y despues abre el ranking. */
+    /**
+     * Muestra la derrota y despues abre el ranking.
+     */
     public void showGameOver() {
         startStory(StoryData.getGameOver(), () -> showScreen(RANKING));
     }
 
-    /** Pide el nombre antes de empezar el intento. */
+    /**
+     * Pide el nombre antes de empezar el intento.
+     */
     private void askPlayerName() {
         String name = JOptionPane.showInputDialog(this, "Ingrese su nombre");
 
@@ -143,12 +166,15 @@ public class MainFrame extends JFrame {
         startStory(StoryData.getIntro(), this::startGame);
     }
 
-    /** Crea un jugador y un hilo nuevos para cada partida. */
+    /**
+     * Crea un jugador y un hilo nuevos para cada partida.
+     */
     public void startGame() {
         if (gameLoop != null) {
             return;
         }
 
+        menu.stop();
         Agent agent = new Agent(620, 460);
         agent.setPlayerName(playerName);
 
@@ -174,6 +200,7 @@ public class MainFrame extends JFrame {
      */
     public void finishGame(GameResult result) {
         gameLoop = null;
+        menu.start();
 
         while (true) {
             try {
@@ -192,6 +219,7 @@ public class MainFrame extends JFrame {
         }
 
         if (closing) {
+            menu.stop();
             dispose();
         } else if (result.isCompleted()) {
             startStory(StoryData.getEnding(), () -> showScreen(RANKING));
@@ -200,9 +228,12 @@ public class MainFrame extends JFrame {
         }
     }
 
-    /** Espera el resultado si se cierra la ventana durante la partida. */
+    /**
+     * Espera el resultado si se cierra la ventana durante la partida.
+     */
     private void requestExit() {
         if (gameLoop == null) {
+            menu.stop();
             dispose();
         } else {
             closing = true;
@@ -212,7 +243,7 @@ public class MainFrame extends JFrame {
 
     /**
      * @param agent jugador actual
-     * @param zone zona actual
+     * @param zone  zona actual
      * @param timer reloj de la zona
      */
     public void updateHud(Agent agent, Zone zone, TimeController timer) {

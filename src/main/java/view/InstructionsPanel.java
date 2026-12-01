@@ -104,10 +104,10 @@ public class InstructionsPanel {
     /**
      * Coloca la imagen PNG en un JButton sin perder el estilo pixel art.
      *
-     * @param button boton al que se le asigna la imagen
+     * @param button   boton al que se le asigna la imagen
      * @param fileName nombre de la imagen dentro de resources
-     * @param width ancho de la imagen en pantalla
-     * @param height alto de la imagen en pantalla
+     * @param width    ancho de la imagen en pantalla
+     * @param height   alto de la imagen en pantalla
      */
     private void configureImageButton(JButton button, String fileName,
                                       int width, int height) {
@@ -153,7 +153,7 @@ public class InstructionsPanel {
     /**
      * Cambia el titulo y el texto del panel derecho.
      *
-     * @param title titulo de la seccion seleccionada
+     * @param title        titulo de la seccion seleccionada
      * @param instructions instrucciones de esa seccion
      */
     private void showSection(String title, String instructions) {
@@ -163,22 +163,27 @@ public class InstructionsPanel {
         contentScrollPane.getViewport().setViewPosition(new Point(0, 0));
     }
 
-    /** Muestra los controles y las reglas generales. */
+    /**
+     * Muestra los controles y las reglas generales.
+     */
     private void showMechanics() {
         showSection("TRAINING: MECANICAS",
-                "CONTROLES GENERALES\n\n" +
-                        "F - Recoger objetos y piezas.\n" +
-                        "E - Ejecutar acciones.\n" +
-                        "Q - Soltar el objeto que llevas.\n\n" +
-                        "TRANSPORTE\n" +
-                        "Solo puedes llevar 1 pieza a la vez.\n" +
-                        "Con una pieza, caminas mas lento.\n\n" +
-                        "TIEMPO Y VIDAS\n" +
-                        "Cada nivel tiene una cuenta regresiva.\n" +
+                "CONTROLES: TECLADO / GAMEPAD\n" +
+                        "Moverse: WASD o flechas / Cruz o palanca izq.\n" +
+                        "Recoger: F / X\n" +
+                        "Accion: E / A\n" +
+                        "Soltar: Q / B\n" +
+                        "Atacar: Espacio / Y\n" +
+                        "Siguiente nivel: N / Start\n\n" +
+                        "MENU CON GAMEPAD\n" +
+                        "Cruz: moverse   A: entrar   B: volver\n\n" +
+                        "Solo llevas 1 pieza y caminas mas lento.\n" +
                         "Sin tiempo o sin vidas: GAME OVER.");
     }
 
-    /** Muestra las instrucciones de la zona de calderas. */
+    /**
+     * Muestra las instrucciones de la zona de calderas.
+     */
     private void showLevel1() {
         showSection("TRAINING: NIVEL 1",
                 "ZONA 1 - CALDERAS\n\n" +
@@ -193,7 +198,9 @@ public class InstructionsPanel {
                         "tiempo llegue a cero.");
     }
 
-    /** Muestra las instrucciones de la zona electrica. */
+    /**
+     * Muestra las instrucciones de la zona electrica.
+     */
     private void showLevel2() {
         showSection("TRAINING: NIVEL 2",
                 "ZONA 2 - GENERADOR\n\n" +
@@ -208,7 +215,9 @@ public class InstructionsPanel {
                         "No dejes que el tiempo se acabe.");
     }
 
-    /** Muestra las instrucciones del reactor y el jefe final. */
+    /**
+     * Muestra las instrucciones del reactor y el jefe final.
+     */
     private void showLevel3() {
         showSection("TRAINING: NIVEL 3",
                 "ZONA 3 - REACTOR\n\n" +
@@ -223,7 +232,9 @@ public class InstructionsPanel {
                         "que termine la cuenta regresiva.");
     }
 
-    /** Muestra las vidas y los poderes del jugador. */
+    /**
+     * Muestra las vidas y los poderes del jugador.
+     */
     private void showSurvival() {
         showSection("TRAINING: SUPERVIVENCIA",
                 "SUPERVIVENCIA\n\n" +
@@ -239,7 +250,9 @@ public class InstructionsPanel {
                         "Ambos funcionan en los 3 niveles.");
     }
 
-    /** Muestra como se ordenan los puntajes del ranking. */
+    /**
+     * Muestra como se ordenan los puntajes del ranking.
+     */
     private void showRanking() {
         showSection("TRAINING: RANKING",
                 "CLASIFICACION POR TIEMPO\n\n" +
