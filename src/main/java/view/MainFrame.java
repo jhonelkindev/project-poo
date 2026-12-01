@@ -1,19 +1,7 @@
 package view;
 
-import controller.GameLoopThread;
-import controller.KeyboardController;
-import controller.MenuController;
-import controller.StoryController;
-import controller.TimeController;
-import model.Agent;
-import model.GameResult;
-import model.Part;
-import model.ScoreManager;
-import model.StoryData;
-import model.StoryScene;
-import model.Zone;
-import model.Zone1BoilerRoom;
-import model.Zone3CoreRoom;
+import controller.*;
+import model.*;
 
 import javax.swing.*;
 import java.awt.*;
@@ -42,12 +30,16 @@ public class MainFrame extends JFrame {
     public static final String RANKING = "RANKING";
     public static final String STORY = "STORY";
     public static final String GAME = "GAME";
+    public static final String PAUSE = "PAUSE";
 
     private final CardLayout cardLayout = new CardLayout();
     private final JPanel cards = new JPanel(cardLayout);
     private final StoryPanel storyPanel = new StoryPanel();
     private final Ranking ranking = new Ranking();
     private final ScoreManager scoreManager = new ScoreManager();
+    private final PausePanel pausePanel = new PausePanel();
+    private String instructionsReturn = WELCOME;
+    private GamePanel gamePanel;
 
     private StoryController story;
     private GameLoopThread gameLoop;
@@ -78,14 +70,17 @@ public class MainFrame extends JFrame {
         cards.add(ranking.getMainPanel(), RANKING);
         cards.add(storyPanel, STORY);
         cards.add(panel1, GAME);
+        cards.add(pausePanel.getMainPanel(), PAUSE);
         cards.setPreferredSize(new Dimension(1280, 760));
 
         welcome.getStartButton().addActionListener(e -> askPlayerName());
-        welcome.getInstructionsButton().addActionListener(e -> showScreen(INSTRUCTIONS));
+        welcome.getInstructionsButton().addActionListener(e -> openInstructions(WELCOME));
         welcome.getRankingButton().addActionListener(e -> showScreen(RANKING));
-        instructions.getBackButton().addActionListener(e -> showScreen(WELCOME));
+        instructions.getBackButton().addActionListener(e -> showScreen(instructionsReturn));
         ranking.getBackButton().addActionListener(e -> showScreen(WELCOME));
-
+        pausePanel.getContinueButton().addActionListener(e -> resumeGame());
+        pausePanel.getInstructionsButton().addActionListener(e -> openInstructions(PAUSE));
+        pausePanel.getExitButton().addActionListener(e -> confirmExitGame());
         // WelcomePanel ya configura su boton Salir.
         setContentPane(cards);
         pack();
@@ -179,7 +174,7 @@ public class MainFrame extends JFrame {
         agent.setPlayerName(playerName);
 
         KeyboardController keyboard = new KeyboardController();
-        GamePanel gamePanel = new GamePanel(agent, new Zone1BoilerRoom());
+        gamePanel = new GamePanel(agent, new Zone1BoilerRoom());
         gamePanel.addKeyListener(keyboard);
 
         gameContainer.removeAll();
@@ -229,6 +224,43 @@ public class MainFrame extends JFrame {
     }
 
     /**
+     * Muestra la pantalla de pausa
+     */
+    public void showPause() {
+        showScreen(PAUSE);
+    }
+
+    /**
+     * Abre la pantalla de instrucciones y recuerda a que pantalla volver
+     *
+     * @param returnScreen
+     */
+    private void openInstructions(String returnScreen) {
+        instructionsReturn = returnScreen;
+        showScreen(INSTRUCTIONS);
+    }
+
+    /**
+     * Vuelve al juego desde la pausa
+     */
+    private void resumeGame() {
+        showScreen(GAME);
+        gamePanel.requestFocusInWindow();
+        gameLoop.resumeGame();
+    }
+
+    private void confirmExitGame() {
+        int choice = JOptionPane.showConfirmDialog(this,
+                "Si sales ahora no se guarda tu proceso. \n /¿Estas seguro de que quieres salir? ",
+                "Salir", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        if (choice == JOptionPane.YES_OPTION) {
+            gameLoop.abandonGame();
+            gameLoop = null;
+            showScreen(WELCOME);
+        }
+    }
+
+    /**
      * Espera el resultado si se cierra la ventana durante la partida.
      */
     private void requestExit() {
@@ -247,7 +279,7 @@ public class MainFrame extends JFrame {
      * @param timer reloj de la zona
      */
     public void updateHud(Agent agent, Zone zone, TimeController timer) {
-        zoneLabel.setText(zone.getZoneName());
+        zoneLabel.setText(zone.getZoneName() + " (ESC: pausa");
         playerLabel.setText("Jugador: " + agent.getPlayerName());
         timeLabel.setText("Tiempo: " + timer.getCronTime());
 

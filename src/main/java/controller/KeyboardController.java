@@ -18,6 +18,8 @@ public class KeyboardController extends KeyAdapter {
     private boolean attack;
     private boolean attackHeld;
 
+    private boolean pause;
+
     @Override
     public void keyPressed(KeyEvent e) {
         int code = e.getKeyCode();
@@ -44,7 +46,9 @@ public class KeyboardController extends KeyAdapter {
             drop = true;
             dropHeld = true;
         }
-
+        if (code == KeyEvent.VK_ESCAPE){
+            pause = true;
+        }
         if (code == KeyEvent.VK_SPACE && !attackHeld) {
             attack = true;
             attackHeld = true;
@@ -129,5 +133,17 @@ public class KeyboardController extends KeyAdapter {
         boolean pressed = attack;
         attack = false;
         return pressed;
+    }
+    public boolean consumePause() {
+        boolean pressed = pause;
+        pause = false;
+        return pressed;
+    }
+    public void releaseAll(){
+        up = false;
+        down = false;
+        left = false;
+        right = false;
+        action = false;
     }
 }

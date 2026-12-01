@@ -175,6 +175,7 @@ public class InstructionsPanel {
                         "Soltar: Q / B\n" +
                         "Atacar: Espacio / Y\n" +
                         "Siguiente nivel: N / Start\n\n" +
+                        "PAUSE: ESC\n\n" +
                         "MENU CON GAMEPAD\n" +
                         "Cruz: moverse   A: entrar   B: volver\n\n" +
                         "Solo llevas 1 pieza y caminas mas lento.\n" +
@@ -221,15 +222,17 @@ public class InstructionsPanel {
     private void showLevel3() {
         showSection("TRAINING: NIVEL 3",
                 "ZONA 3 - REACTOR\n\n" +
-                        "JEFE FINAL: RATA MUTANTE\n" +
+                        "JEFE FINAL: DR. URANIO\n" +
+                        "JEFE FINAL: DR. URANIO\n" +
                         "Lanza proyectiles radiactivos.\n" +
-                        "Cada impacto te quita 1 vida.\n\n" +
+                        "Usa las consolas (E) para aturdirlo.\n\n" +
                         "OBJETIVO\n" +
-                        "Recoge las 3 barras radiactivas\n" +
-                        "y ponlas dentro del reactor.\n" +
-                        "Solo llevas una barra a la vez.\n\n" +
-                        "Estabiliza el reactor antes de\n" +
-                        "que termine la cuenta regresiva.");
+                        "Mete las 3 barras en el ORDEN que\n" +
+                        "muestra arriba. Una barra a la vez;\n" +
+                        "si no toca, devuelvela con Q.\n" +
+                        "En el nucleo: manten E y luego\n" +
+                        "presiona E 3 veces para el seguro.\n" +
+                        "Despues abre las 3 valvulas.");
     }
 
     /**
