@@ -13,7 +13,7 @@ import java.util.List;
 /** Guarda las partidas en un archivo de texto y calcula el Top 3 por tiempo. */
 public class ScoreManager {
 
-    private final Path historyFile = Path.of("src", "main", "java", "data", "historial.txt");
+    private final Path historyFile = Path.of("src", "main", "java", "resourses" ,"historial.txt");
 
     /**
      * Agrega una partida al final del historial.

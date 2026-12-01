@@ -28,8 +28,10 @@ public class GameLoopThread extends Thread {
     private int previousLevelSeconds;
 
     /**
+     * Prepara el hilo de una nueva partida.
+     *
      * @param agent jugador de este intento
-     * @param keyboard controles del jugador
+     * @param keyboard controles del teclado
      * @param gamePanel panel de la zona actual
      * @param mainFrame ventana que recibe el resultado
      */
@@ -60,26 +62,29 @@ public class GameLoopThread extends Thread {
                     }
 
                     update(zone);
-                    boolean nextLevelPressed = keyboard.consumeNextLevel() || gamepad.isNextLevel();
+
+                    boolean nextLevelPressed =
+                            keyboard.consumeNextLevel() || gamepad.isNextLevel();
+
+                    if (agent.getLives() <= 0 || timer.isTimerOver()) {
+                        break;
+                    }
 
                     if (zone.isCompleted()) {
                         timer.stop();
-
-                        if (agent.getLives() <= 0 || timer.isTimerOver()) {
-                            break;
-                        }
 
                         if (zone instanceof Zone3CoreRoom) {
                             completed = true;
                             break;
                         }
+                    }
 
-                        if (nextLevelPressed) {
-                            if (zone instanceof Zone1BoilerRoom) {
-                                changeZone(new Zone2EngineRoom(), 200, 370);
-                            } else if (zone instanceof Zone2EngineRoom) {
-                                changeZone(new Zone3CoreRoom(), 260, 430);
-                            }
+                    // Salto de prueba: N en el teclado o Start en el control.
+                    if (nextLevelPressed) {
+                        if (zone instanceof Zone1BoilerRoom) {
+                            changeZone(new Zone2EngineRoom(), 200, 370);
+                        } else if (zone instanceof Zone2EngineRoom) {
+                            changeZone(new Zone3CoreRoom(), 260, 430);
                         }
                     }
                 }
@@ -108,7 +113,11 @@ public class GameLoopThread extends Thread {
         SwingUtilities.invokeLater(() -> mainFrame.finishGame(result));
     }
 
-    /** @param zone zona donde se aplican el movimiento y las acciones */
+    /**
+     * Aplica el movimiento y las acciones del teclado o del control.
+     *
+     * @param zone zona donde se encuentra el jugador
+     */
     private void update(Zone zone) {
         int dx = 0;
         int dy = 0;
@@ -122,9 +131,17 @@ public class GameLoopThread extends Thread {
 
         agent.move(dx, dy, zone);
 
-        if (keyboard.consumePickUp() || gamepad.isPickUp()) zone.pickUp(agent);
-        if (keyboard.consumeDrop() || gamepad.isDrop()) zone.drop(agent);
-        if (keyboard.isAction() || gamepad.isAction()) zone.action(agent);
+        if (keyboard.consumePickUp() || gamepad.isPickUp()) {
+            zone.pickUp(agent);
+        }
+
+        if (keyboard.consumeDrop() || gamepad.isDrop()) {
+            zone.drop(agent);
+        }
+
+        if (keyboard.isAction() || gamepad.isAction()) {
+            zone.action(agent);
+        }
 
         if ((keyboard.consumeAttack() || gamepad.isAttack()) && !agent.isAttacking()) {
             agent.startAttack();
@@ -136,9 +153,9 @@ public class GameLoopThread extends Thread {
     }
 
     /**
-     * Guarda el tiempo de la zona anterior antes de reiniciar el reloj.
+     * Guarda el tiempo jugado y prepara la siguiente zona.
      *
-     * @param nextZone siguiente zona
+     * @param nextZone zona a la que entra el jugador
      * @param x posicion horizontal de entrada
      * @param y posicion vertical de entrada
      */
@@ -157,7 +174,11 @@ public class GameLoopThread extends Thread {
         timer.start();
     }
 
-    /** @param zone zona cuyos enemigos se van a iniciar */
+    /**
+     * Inicia el hilo de enemigos si la zona tiene enemigos.
+     *
+     * @param zone zona que se va a jugar
+     */
     private void startEnemies(Zone zone) {
         if (!zone.getEnemies().isEmpty()) {
             enemyThread = new EnemyThread(zone.getEnemies(), agent, zone);
@@ -165,7 +186,7 @@ public class GameLoopThread extends Thread {
         }
     }
 
-    /** Detiene los enemigos de la zona actual. */
+    /** Detiene el hilo de enemigos de la zona actual. */
     private void stopEnemies() {
         if (enemyThread != null) {
             enemyThread.stopEnemies();
@@ -173,7 +194,7 @@ public class GameLoopThread extends Thread {
         }
     }
 
-    /** Termina el hilo para registrar el intento al cerrar la ventana. */
+    /** Interrumpe el hilo para registrar el intento al cerrar la ventana. */
     public void stopLoop() {
         interrupt();
     }
