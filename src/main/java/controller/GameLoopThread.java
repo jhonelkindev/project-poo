@@ -21,6 +21,7 @@ public class GameLoopThread extends Thread {
     private final GamePanel gamePanel;
     private final MainFrame mainFrame;
     private final TimeController timer = new TimeController(SECONDS_PER_LEVEL);
+    private final GamepadController gamepad = new GamepadController();
 
     private EnemyThread enemyThread;
     private int currentLevel = 1;
@@ -48,6 +49,7 @@ public class GameLoopThread extends Thread {
         try {
             startEnemies(gamePanel.getCurrentZone());
             timer.start();
+            gamepad.start();
 
             while (!isInterrupted()) {
                 Zone zone = gamePanel.getCurrentZone();
@@ -58,7 +60,7 @@ public class GameLoopThread extends Thread {
                     }
 
                     update(zone);
-                    boolean nextLevelPressed = keyboard.consumeNextLevel();
+                    boolean nextLevelPressed = keyboard.consumeNextLevel() || gamepad.isNextLevel();
 
                     if (zone.isCompleted()) {
                         timer.stop();
@@ -95,6 +97,7 @@ public class GameLoopThread extends Thread {
         } finally {
             timer.stop();
             stopEnemies();
+            gamepad.stop();
         }
 
         int totalSeconds = previousLevelSeconds + timer.getSecondsPlayed();
@@ -110,18 +113,20 @@ public class GameLoopThread extends Thread {
         int dx = 0;
         int dy = 0;
 
-        if (keyboard.isUp()) dy--;
-        if (keyboard.isDown()) dy++;
-        if (keyboard.isLeft()) dx--;
-        if (keyboard.isRight()) dx++;
+        gamepad.update();
+
+        if (keyboard.isUp() || gamepad.isUp()) dy--;
+        if (keyboard.isDown() || gamepad.isDown()) dy++;
+        if (keyboard.isLeft() || gamepad.isLeft()) dx--;
+        if (keyboard.isRight() || gamepad.isRight()) dx++;
 
         agent.move(dx, dy, zone);
 
-        if (keyboard.consumePickUp()) zone.pickUp(agent);
-        if (keyboard.consumeDrop()) zone.drop(agent);
-        if (keyboard.isAction()) zone.action(agent);
+        if (keyboard.consumePickUp() || gamepad.isPickUp()) zone.pickUp(agent);
+        if (keyboard.consumeDrop() || gamepad.isDrop()) zone.drop(agent);
+        if (keyboard.isAction() || gamepad.isAction()) zone.action(agent);
 
-        if (keyboard.consumeAttack() && !agent.isAttacking()) {
+        if ((keyboard.consumeAttack() || gamepad.isAttack()) && !agent.isAttacking()) {
             agent.startAttack();
             zone.attack(agent);
         }
