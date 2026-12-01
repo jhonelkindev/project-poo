@@ -1,17 +1,14 @@
 package controller;
 
-import model.Agent;
-import model.GameResult;
-import model.Zone;
-import model.Zone1BoilerRoom;
-import model.Zone2EngineRoom;
-import model.Zone3CoreRoom;
+import model.*;
 import view.GamePanel;
 import view.MainFrame;
 
-import javax.swing.SwingUtilities;
+import javax.swing.*;
 
-/** Actualiza la partida y entrega su resultado cuando termina. */
+/**
+ * Actualiza la partida y entrega su resultado cuando termina.
+ */
 public class GameLoopThread extends Thread {
 
     private static final int SECONDS_PER_LEVEL = 300;
@@ -22,6 +19,8 @@ public class GameLoopThread extends Thread {
     private final MainFrame mainFrame;
     private final TimeController timer = new TimeController(SECONDS_PER_LEVEL);
     private final GamepadController gamepad = new GamepadController();
+    private volatile boolean paused;
+    private volatile boolean abandoned;
 
     private EnemyThread enemyThread;
     private int currentLevel = 1;
@@ -30,8 +29,8 @@ public class GameLoopThread extends Thread {
     /**
      * Prepara el hilo de una nueva partida.
      *
-     * @param agent jugador de este intento
-     * @param keyboard controles del teclado
+     * @param agent     jugador de este intento
+     * @param keyboard  controles del teclado
      * @param gamePanel panel de la zona actual
      * @param mainFrame ventana que recibe el resultado
      */
@@ -43,7 +42,9 @@ public class GameLoopThread extends Thread {
         this.mainFrame = mainFrame;
     }
 
-    /** Ejecuta el juego hasta ganar, perder o cerrar la ventana. */
+    /**
+     * Ejecuta el juego hasta ganar, perder o cerrar la ventana.
+     */
     @Override
     public void run() {
         boolean completed = false;
@@ -54,6 +55,13 @@ public class GameLoopThread extends Thread {
             gamepad.start();
 
             while (!isInterrupted()) {
+                if (keyboard.consumePause()) {
+                    pauseGame();
+                }
+                if (paused) {
+                    Thread.sleep(16);
+                    continue;
+                }
                 Zone zone = gamePanel.getCurrentZone();
 
                 synchronized (zone) {
@@ -104,7 +112,9 @@ public class GameLoopThread extends Thread {
             stopEnemies();
             gamepad.stop();
         }
-
+        if (abandoned) {
+            return;
+        }
         int totalSeconds = previousLevelSeconds + timer.getSecondsPlayed();
 
         GameResult result = new GameResult(
@@ -156,8 +166,8 @@ public class GameLoopThread extends Thread {
      * Guarda el tiempo jugado y prepara la siguiente zona.
      *
      * @param nextZone zona a la que entra el jugador
-     * @param x posicion horizontal de entrada
-     * @param y posicion vertical de entrada
+     * @param x        posicion horizontal de entrada
+     * @param y        posicion vertical de entrada
      */
     private void changeZone(Zone nextZone, int x, int y) {
         previousLevelSeconds += timer.getSecondsPlayed();
@@ -186,7 +196,9 @@ public class GameLoopThread extends Thread {
         }
     }
 
-    /** Detiene el hilo de enemigos de la zona actual. */
+    /**
+     * Detiene el hilo de enemigos de la zona actual.
+     */
     private void stopEnemies() {
         if (enemyThread != null) {
             enemyThread.stopEnemies();
@@ -194,8 +206,38 @@ public class GameLoopThread extends Thread {
         }
     }
 
-    /** Interrumpe el hilo para registrar el intento al cerrar la ventana. */
+    /**
+     * Interrumpe el hilo para registrar el intento al cerrar la ventana.
+     */
     public void stopLoop() {
         interrupt();
+    }
+
+    /**
+     * Termina la partida de forma exabrupta sin guardar cambios
+     */
+    public void abandonGame() {
+        abandoned = true;
+        interrupt();
+    }
+
+    /**
+     * Sigue el juego donde se quedó
+     */
+    public void resumeGame() {
+        keyboard.releaseAll();
+        startEnemies(gamePanel.getCurrentZone());
+        timer.start();
+        paused = false;
+    }
+
+    /**
+     * Congela el juego y deja al enemigo y al reloj suspendidos
+     */
+    private void pauseGame() {
+        paused = true;
+        timer.stop();
+        stopEnemies();
+        SwingUtilities.invokeLater(() -> mainFrame.showPause());
     }
 }
