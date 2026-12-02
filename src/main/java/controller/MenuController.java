@@ -9,7 +9,7 @@ import java.awt.event.ActionListener;
 
 
 /**
- * clase que permite manejar los menus con el gamepad
+ * Clase que permite manejar los menus con el gamepad
  */
 public class MenuController implements ActionListener {
     private MainFrame mainFrame;

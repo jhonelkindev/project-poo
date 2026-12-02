@@ -48,8 +48,8 @@ public class StoryController extends KeyAdapter {
     }
 
     /**
-     * Crea una linea que extrae las lines de la escena
-     * o el guion, crea el hilo con el panel y la linea
+     * Crea una línea que extrae las lines de la escena
+     * o el guion, crea el hilo con el panel y la línea
      * e inicia el hilo
      */
     private void showLine() {
@@ -81,7 +81,7 @@ public class StoryController extends KeyAdapter {
 
     /**
      * Mete la imagen en el background del panel y muestra
-     * la linea en la barrita de informacion
+     * la línea en la barrita de información
      */
     private void showScene() {
         panel.setBackgroundImage(scenes[sceneIndex].getImagePath());
@@ -103,10 +103,10 @@ public class StoryController extends KeyAdapter {
 
     /**
      * Avanza la historia cada vez que el jugador presiona la tecla de adelantar.
-     * Si la historia ya termino, no hace nada. Si el texto todavia se esta
+     * Si la historia ya termino, no hace nada. Si el texto todavia se está
      * escribiendo, lo muestra completo de una vez. Si no, pasa a la siguiente
-     * linea de la escena; si la escena ya no tiene mas lineas, pasa a la
-     * siguiente escena, y si ya no hay mas escenas, termina la historia.
+     * línea de la escena; si la escena ya no tiene más líneas, pasa a la
+     * siguiente escena, y si ya no hay más escenas, termina la historia.
      */
     public void next() {
         if (finished) {                     //la historia ya termino

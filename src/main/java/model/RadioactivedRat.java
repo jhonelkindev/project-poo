@@ -3,7 +3,13 @@ package model;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Rata radiactiva del nivel 2
+ */
 public class RadioactivedRat extends PatrollingEnemy {
+    /**
+     * Imagenes de la rata caminando en cada dirección
+     */
     private Image walkUp;
     private Image walkDown;
     private Image walkLeft;
@@ -15,32 +21,34 @@ public class RadioactivedRat extends PatrollingEnemy {
     private Image deadImage;
     private Image currentImage;
 
+    /**
+     * Crea la rata y carga sus imagenes
+     *
+     * @param x posicion hrizontal vertical
+     * @param y posicion vertical inical
+     */
     public RadioactivedRat(double x, double y) {
         super(x, y, 44, 40);
 
-        walkUp = new ImageIcon(getClass().getResource(
-                "/Sprites/Nivel-2/Rata/Rata_Arriba_caminata.gif")).getImage();
-        walkDown = new ImageIcon(getClass().getResource(
-                "/Sprites/Nivel-2/Rata/Rata_Abajo_caminata.gif")).getImage();
-        walkLeft = new ImageIcon(getClass().getResource(
-                "/Sprites/Nivel-2/Rata/Rata_Izquierda_caminata.gif")).getImage();
-        walkRight = new ImageIcon(getClass().getResource(
-                "/Sprites/Nivel-2/Rata/Rata_Derecha_caminata.gif")).getImage();
-        walkUpLeft = new ImageIcon(getClass().getResource(
-                "/Sprites/Nivel-2/Rata/Rata_ArribaIzquierda_caminata.gif")).getImage();
-        walkUpRight = new ImageIcon(getClass().getResource(
-                "/Sprites/Nivel-2/Rata/Rata_ArribaDerecha_caminata.gif")).getImage();
-        walkDownLeft = new ImageIcon(getClass().getResource(
-                "/Sprites/Nivel-2/Rata/Rata_AbajoIzquierda_caminata.gif")).getImage();
-        walkDownRight = new ImageIcon(getClass().getResource(
-                "/Sprites/Nivel-2/Rata/Rata_AbajoDerecha_caminata.gif")).getImage();
+        walkUp = new ImageIcon(getClass().getResource("/Sprites/Nivel-2/Rata/Rata_Arriba_caminata.gif")).getImage();
+        walkDown = new ImageIcon(getClass().getResource("/Sprites/Nivel-2/Rata/Rata_Abajo_caminata.gif")).getImage();
+        walkLeft = new ImageIcon(getClass().getResource("/Sprites/Nivel-2/Rata/Rata_Izquierda_caminata.gif")).getImage();
+        walkRight = new ImageIcon(getClass().getResource("/Sprites/Nivel-2/Rata/Rata_Derecha_caminata.gif")).getImage();
+        walkUpLeft = new ImageIcon(getClass().getResource("/Sprites/Nivel-2/Rata/Rata_ArribaIzquierda_caminata.gif")).getImage();
+        walkUpRight = new ImageIcon(getClass().getResource("/Sprites/Nivel-2/Rata/Rata_ArribaDerecha_caminata.gif")).getImage();
+        walkDownLeft = new ImageIcon(getClass().getResource("/Sprites/Nivel-2/Rata/Rata_AbajoIzquierda_caminata.gif")).getImage();
+        walkDownRight = new ImageIcon(getClass().getResource("/Sprites/Nivel-2/Rata/Rata_AbajoDerecha_caminata.gif")).getImage();
 
-        deadImage = new ImageIcon(getClass().getResource(
-                "/frames/Nivel-2/Rata/Rata_Derecha.png")).getImage();
+        deadImage = new ImageIcon(getClass().getResource("/frames/Nivel-2/Rata/Rata_Derecha.png")).getImage();
 
         currentImage = walkDown;
     }
 
+    /**
+     * Dibuja la rata con su sombra, si está muerta la dibuja patas arriba
+     *
+     * @param graphics Contexto grafco de Swing
+     */
     @Override
     public void draw(Graphics graphics) {
         Image image = currentImage;
@@ -66,6 +74,13 @@ public class RadioactivedRat extends PatrollingEnemy {
         }
     }
 
+    /**
+     * Cambia la imagen segun la direccion en la que camina
+     *
+     * @param goX   direccion horizontal, negativa a la izquierda y positiva a la derecha
+     * @param goY   direccion vertical, negativa hacia arriba y positiva hacia abajo
+     * @param moved indica si la rata se movio
+     */
     @Override
     protected void updateImage(int goX, int goY, boolean moved) {
         if (goY < 0 && goX < 0) {
