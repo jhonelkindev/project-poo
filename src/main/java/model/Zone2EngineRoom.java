@@ -2,6 +2,7 @@ package model;
 
 import java.awt.*;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Zone2EngineRoom extends Zone {
@@ -49,6 +50,7 @@ public class Zone2EngineRoom extends Zone {
     private int holdDuration;
     private boolean holding;
     private boolean cleaning;
+    private List<BoilerRoomSupply> supplies = new ArrayList<>();
 
     public Zone2EngineRoom() {
         super("Zona 2: Sala de Maquinas");
@@ -63,6 +65,7 @@ public class Zone2EngineRoom extends Zone {
         sortDecorationsByDepth();
         placeParts();
         placeRats();
+        placeSupplies();
     }
 
     private void placeParts() {
@@ -79,8 +82,31 @@ public class Zone2EngineRoom extends Zone {
         parts.add(new Part(840, 500, Part.CABLE));
     }
 
+
+    private void placeSupplies() {
+        List<Point> spots = new ArrayList<>(List.of(
+                new Point(360, 430), new Point(1000, 300),
+                new Point(600, 450), new Point(860, 410)
+        ));
+
+        Collections.shuffle(spots);
+        Point iodine = spots.get(0);
+        Point suit = spots.get(1);
+
+        supplies.add(new BoilerRoomSupply(iodine.x, iodine.y, BoilerRoomSupply.Type.IODINE));
+        supplies.add(new BoilerRoomSupply(suit.x, suit.y, BoilerRoomSupply.Type.LEAD_SUIT));
+    }
+
+
     @Override
     public void pickUp(Agent agent) {
+        for (BoilerRoomSupply supply : supplies) {
+            if (!supply.isCollected() && supply.canUse(agent) && isNear(agent, supply.getBounds())) {
+                supply.setCollected(true);
+                supply.applyEffect(agent);
+                return;
+            }
+        }
         if (!agent.hasPart()) {
             for (Part part : parts) {
                 if (!part.isCollected() && isNear(agent, part.getBounds())) {
@@ -180,6 +206,13 @@ public class Zone2EngineRoom extends Zone {
         }
     }
 
+    private void drawSupplies(Graphics graphics) {
+        for (BoilerRoomSupply supply : supplies) {
+            if (!supply.isCollected()) {
+                supply.draw(graphics);
+            }
+        }
+    }
 
     private void drawMachineLabels(Graphics graphics, Agent agent) {
         Part part = agent.getCarriedPart();
@@ -357,6 +390,7 @@ public class Zone2EngineRoom extends Zone {
     public synchronized void draw(Graphics graphics, Agent agent) {
         drawBackgroundAndWalls(graphics);
         drawParts(graphics);
+        drawSupplies(graphics);
         drawDeadRats(graphics);
         drawDecorations(graphics);
 
@@ -372,6 +406,7 @@ public class Zone2EngineRoom extends Zone {
     public synchronized void drawScene(Graphics graphics, Agent agent, Runnable drawAgent) {
         drawBackgroundAndWalls(graphics);
         drawParts(graphics);
+        drawSupplies(graphics);
         drawDeadRats(graphics);
         drawDecorationsWithAgent(graphics, agent, drawAgent, enemies);
         drawMachineLabels(graphics, agent);
