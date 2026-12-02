@@ -1,6 +1,11 @@
 package controller;
 
-import model.*;
+import model.Agent;
+import model.GameResult;
+import model.Zone;
+import model.Zone1BoilerRoom;
+import model.Zone2EngineRoom;
+import model.Zone3CoreRoom;
 import view.GamePanel;
 import view.MainFrame;
 
@@ -55,12 +60,8 @@ public class GameLoopThread extends Thread {
             gamepad.start();
 
             while (!isInterrupted()) {
-                if (keyboard.consumePause()) {
+                if (keyboard.consumePause() || gamepad.isPause()) {
                     pauseGame();
-                }
-                if (paused) {
-                    Thread.sleep(16);
-                    continue;
                 }
                 Zone zone = gamePanel.getCurrentZone();
 
@@ -235,12 +236,18 @@ public class GameLoopThread extends Thread {
     }
 
     /**
-     * Congela el juego y deja al enemigo y al reloj suspendidos
+     * Congela el juego y deja al enemigo y al reloj suspendidos y espera hasta que el jugador siga
      */
-    private void pauseGame() {
+    private void pauseGame() throws InterruptedException {
         paused = true;
         timer.stop();
         stopEnemies();
+        gamepad.stop();
         SwingUtilities.invokeLater(() -> mainFrame.showPause());
+
+        while (paused) {
+            Thread.sleep(16);
+        }
+        gamepad.start();
     }
 }

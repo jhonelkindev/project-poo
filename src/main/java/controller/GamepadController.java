@@ -75,7 +75,7 @@ public class GamepadController {
     }
 
     public boolean isNextLevel() {
-        return state != null && state.startJustPressed;
+        return state != null && state.backJustPressed;
     }
 
     public boolean isMenuUp() {
@@ -92,5 +92,9 @@ public class GamepadController {
 
     public boolean isBack() {
         return state != null && state.bJustPressed;
+    }
+
+    public boolean isPause() {
+        return state != null && state.startJustPressed;
     }
 }

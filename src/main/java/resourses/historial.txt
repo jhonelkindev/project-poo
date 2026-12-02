@@ -1,2 +1,8 @@
 1|15|NO|juan
 3|9|NO|carlo
+3|47|NO|elkin
+3|34|SI|elkiin
+1|11|NO|asasd
+3|115|SI|elkin
+1|1|NO|elkin
+3|218|SI|elkin

@@ -174,8 +174,8 @@ public class InstructionsPanel {
                         "Accion: E / A\n" +
                         "Soltar: Q / B\n" +
                         "Atacar: Espacio / Y\n" +
-                        "Siguiente nivel: N / Start\n\n" +
-                        "Pausa: ESC\n\n" +
+                        "Siguiente nivel: N / Select\n" +
+                        "Pausa: ESC / Start\n\n" +
                         "MENU CON GAMEPAD\n" +
                         "Cruz: moverse   A: entrar   B: volver\n\n" +
                         "Solo llevas 1 pieza y caminas mas lento.\n" +

@@ -1,7 +1,19 @@
 package view;
 
-import controller.*;
-import model.*;
+import controller.GameLoopThread;
+import controller.KeyboardController;
+import controller.MenuController;
+import controller.StoryController;
+import controller.TimeController;
+import model.Agent;
+import model.GameResult;
+import model.Part;
+import model.ScoreManager;
+import model.StoryData;
+import model.StoryScene;
+import model.Zone;
+import model.Zone1BoilerRoom;
+import model.Zone3CoreRoom;
 
 import javax.swing.*;
 import java.awt.*;
@@ -228,6 +240,7 @@ public class MainFrame extends JFrame {
      */
     public void showPause() {
         showScreen(PAUSE);
+        menu.start();
     }
 
     /**
@@ -244,6 +257,7 @@ public class MainFrame extends JFrame {
      * Vuelve al juego desde la pausa
      */
     private void resumeGame() {
+        menu.stop();
         showScreen(GAME);
         gamePanel.requestFocusInWindow();
         gameLoop.resumeGame();
@@ -299,6 +313,17 @@ public class MainFrame extends JFrame {
         } else {
             carryingLabel.setText("Llevas: " + part.getType()
                     + (part.isClean() ? " (limpia)" : " (sucia)"));
+        }
+    }
+
+    /**
+     * Vuelve a la pausa si hay una partida, sino al menu principal
+     */
+    public void goBack() {
+        if (gameLoop != null) {
+            showScreen(PAUSE);
+        } else {
+            showScreen(WELCOME);
         }
     }
 }

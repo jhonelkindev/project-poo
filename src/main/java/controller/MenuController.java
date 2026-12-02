@@ -25,6 +25,9 @@ public class MenuController implements ActionListener {
      * Empieza a leer el gamepad en los menus
      */
     public void start() {
+        if (timer.isRunning()) {
+            return;
+        }
         gamepad.start();
         timer.start();
     }
@@ -55,7 +58,7 @@ public class MenuController implements ActionListener {
 
         if (gamepad.isMenuDown()) focused.transferFocus();
         if (gamepad.isMenuUp()) focused.transferFocusBackward();
-        if (gamepad.isBack()) mainFrame.showScreen(MainFrame.WELCOME);
+        if (gamepad.isBack()) mainFrame.goBack();
 
         if (gamepad.isAccept()) {
             if (focused instanceof JButton) {
