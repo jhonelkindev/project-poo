@@ -46,9 +46,9 @@ public class Part extends GameObject {
     }
 
     /**
-     * Dibuja la pieza en el piso. Si esta sucia se dibuja con un brillo verde radiactivo.
+     * Dibuja la pieza en el piso. Si está sucia se dibuja con un brillo verde radiactivo.
      *
-     * @param graphics Contexto grafico de Swing.
+     * @param graphics Contexto gráfico de Swing.
      */
     @Override
     public void draw(Graphics graphics) {
@@ -62,7 +62,7 @@ public class Part extends GameObject {
     /**
      * Indica si la pieza ya fue descontaminada en la mesa de limpieza.
      *
-     * @return true si la pieza esta limpia.
+     * @return true si la pieza está limpia.
      */
     public boolean isClean() {
         return clean;
@@ -76,10 +76,10 @@ public class Part extends GameObject {
     }
 
     /**
-     * Deja la pieza otra vez en el piso en una nueva posicion.
+     * Deja la pieza otra vez en el piso en una nueva posición.
      *
-     * @param x Nueva posicion horizontal.
-     * @param y Nueva posicion vertical.
+     * @param x Nueva posición horizontal.
+     * @param y Nueva posición vertical.
      */
     public void placeAt(int x, int y) {
         this.x = x;

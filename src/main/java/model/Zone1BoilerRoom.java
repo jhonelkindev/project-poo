@@ -48,9 +48,9 @@ public class Zone1BoilerRoom extends Zone {
 
     /** Fondo de la sala. */
     private Image backgroundImg;
-    /** Imagen de la caldera para cada paso de la reparacion. */
+    /** Imagen de la caldera para cada paso de la reparación. */
     private Image[] boilerSprites;
-    /** Imagen de la fuga para cada paso de la reparacion. */
+    /** Imagen de la fuga para cada paso de la reparación. */
     private Image[] pipeSprites;
 
     // Primero se guardan las tres calderas y después las cuatro fugas.
@@ -58,7 +58,7 @@ public class Zone1BoilerRoom extends Zone {
     private Decoration[] machines = new Decoration[boilers.length + tubes.length];
     /** Lugares donde se puede parar el jugador para instalar un repuesto. */
     private Rectangle[] repairAreas = new Rectangle[machines.length];
-    /** Cantidad de repuestos que ya recibio cada caldera o fuga. */
+    /** Cantidad de repuestos que ya recibió cada caldera o fuga. */
     private int[] installedParts = new int[machines.length];
     /** Repuestos que necesita cada caldera o fuga para quedar reparada. */
     private int partsPerMachine = 2;
@@ -68,20 +68,20 @@ public class Zone1BoilerRoom extends Zone {
     /** Parte del frente del estante desde donde se recogen los tubos. */
     private Rectangle rackFront = new Rectangle(rack.x + 16, rack.y + 98, 98, 32);
 
-    /** Maquina que se esta reparando. Vale -1 cuando no hay ninguna. */
+    /** Máquina que se está reparando. Vale -1 cuando no hay ninguna. */
     private int activeMachine = -1;
-    /** Repuesto que el jugador esta instalando. */
+    /** Repuesto que el jugador está instalando. */
     private Part activePart;
-    /** Momento en que el jugador empezo a instalar el repuesto. */
+    /** Momento en que el jugador empezó a instalar el repuesto. */
     private long holdStart;
     /** Tiempo en milisegundos que se debe mantener la E por cada repuesto. */
     private int installMillis = 1000;
-    /** Indica si el jugador siguio instalando el repuesto en esta vuelta. */
+    /** Indica si el jugador siguió instalando el repuesto en esta vuelta. */
     private boolean holding;
 
     /**
      * Prepara la sala de calderas. Marca por donde se puede caminar
-     * y ubica las maquinas, los obstaculos, los repuestos y los enemigos.
+     * y ubica las máquinas, los obstáculos, los repuestos y los enemigos.
      */
     public Zone1BoilerRoom() {
         super("Zona 1: Sala de Calderas");
@@ -110,8 +110,8 @@ public class Zone1BoilerRoom extends Zone {
     }
 
     /**
-     * Carga el fondo y las imagenes que se muestran antes, durante
-     * y despues de reparar una caldera o una fuga.
+     * Carga el fondo y las imágenes que se muestran antes, durante
+     * y después de reparar una caldera o una fuga.
      */
     private void loadImages() {
         backgroundImg = loadImage("/mapas_niveles/nivel1_fondo.png");
@@ -133,7 +133,7 @@ public class Zone1BoilerRoom extends Zone {
 
     /**
      * Ubica el estante, las calderas, las fugas y los extractores.
-     * Tambien marca donde debe pararse el jugador para hacer cada reparacion.
+     * También marca donde debe pararse el jugador para hacer cada reparación.
      */
     private void placeMachines() {
         Image rackImg = loadImage("/frames/Nivel-1/Diseños/Estanteria/estanteria_repuestos.png");
@@ -228,10 +228,10 @@ public class Zone1BoilerRoom extends Zone {
     /**
      * Crea un repuesto y lo deja limpio para que se pueda instalar al recogerlo.
      *
-     * @param x posicion horizontal del repuesto
-     * @param y posicion vertical del repuesto
+     * @param x posición horizontal del repuesto
+     * @param y posición vertical del repuesto
      * @param type tipo de repuesto, tuerca o tubo
-     * @return repuesto que se agrego a la sala
+     * @return repuesto que se agregó a la sala
      */
     private Part addPart(int x, int y, String type) {
         Part part = new Part(x, y, type);
@@ -304,7 +304,7 @@ public class Zone1BoilerRoom extends Zone {
     }
 
     /**
-     * Coloca las tuberias que sirven de obstaculo en el piso
+     * Coloca las tuberías que sirven de obstáculo en el piso
      * y marca la base de cada una para las colisiones.
      */
     private void placeFloorPipes() {
@@ -353,7 +353,7 @@ public class Zone1BoilerRoom extends Zone {
     }
 
     /**
-     * Con F el jugador recoge el objeto mas cercano que pueda usar.
+     * Con F el jugador recoge el objeto más cercano que pueda usar.
      * Para tomar un tubo del estante debe acercarse por el frente.
      *
      * @param agent jugador que intenta recoger el objeto
@@ -400,7 +400,7 @@ public class Zone1BoilerRoom extends Zone {
 
     /**
      * Con Q el jugador deja el repuesto a sus pies.
-     * Si lo estaba instalando, se cancela esa reparacion.
+     * Si lo estaba instalando, se cancela esa reparación.
      *
      * @param agent jugador que suelta el repuesto
      */
@@ -416,7 +416,7 @@ public class Zone1BoilerRoom extends Zone {
 
     /**
      * Instala el repuesto cuando el jugador mantiene la E frente a una
-     * maquina que lo necesita. Las calderas reciben tuercas y las fugas, tubos.
+     * máquina que lo necesita. Las calderas reciben tuercas y las fugas, tubos.
      *
      * @param agent jugador que lleva el repuesto
      */
@@ -435,10 +435,10 @@ public class Zone1BoilerRoom extends Zone {
     }
 
     /**
-     * Busca en que zona de reparacion esta parado el jugador.
+     * Busca en qué zona de reparación está parado el jugador.
      *
      * @param agent jugador que se acerca a la caldera o a la fuga
-     * @return posicion de la maquina en el arreglo, o -1 si esta fuera de todas
+     * @return posición de la máquina en el arreglo, o -1 si está fuera de todas
      */
     private int getNearbyMachine(Agent agent) {
         Rectangle feet = agent.getBounds();
@@ -453,9 +453,9 @@ public class Zone1BoilerRoom extends Zone {
     }
 
     /**
-     * Indica que repuesto necesita la maquina.
+     * Indica que repuesto necesita la máquina.
      *
-     * @param index posicion de la maquina en el arreglo
+     * @param index posición de la máquina en el arreglo
      * @return tipo de repuesto, tuerca para una caldera o tubo para una fuga
      */
     private String requiredType(int index) {
@@ -464,9 +464,9 @@ public class Zone1BoilerRoom extends Zone {
 
     /**
      * Cuenta el tiempo que el jugador mantiene la E con el mismo repuesto.
-     * Si cambia de maquina o de repuesto, el tiempo empieza de nuevo.
+     * Si cambia de máquina o de repuesto, el tiempo empieza de nuevo.
      *
-     * @param index posicion de la maquina que se esta reparando
+     * @param index posición de la máquina que se está reparando
      * @param part repuesto que se quiere instalar
      * @return true cuando ya paso el tiempo para instalarlo
      */
@@ -483,7 +483,7 @@ public class Zone1BoilerRoom extends Zone {
     }
 
     /**
-     * Calcula cuanto lleva el jugador instalando el repuesto.
+     * Calcula cuánto lleva el jugador instalando el repuesto.
      *
      * @return progreso entre 0 y 1, donde 1 indica que ya se puede entregar
      */
@@ -497,11 +497,11 @@ public class Zone1BoilerRoom extends Zone {
     }
 
     /**
-     * Suma el repuesto a la maquina, cambia su imagen y deja al jugador
+     * Suma el repuesto a la máquina, cambia su imagen y deja al jugador
      * con las manos libres para recoger el siguiente.
      *
      * @param agent jugador que entrega el repuesto
-     * @param index posicion de la maquina que lo recibe
+     * @param index posición de la máquina que lo recibe
      */
     private void deliverPart(Agent agent, int index) {
         installedParts[index]++;
@@ -514,7 +514,7 @@ public class Zone1BoilerRoom extends Zone {
     }
 
     /**
-     * Borra la maquina y el repuesto de la instalacion actual
+     * Borra la máquina y el repuesto de la instalación actual
      * para que la siguiente empiece desde cero.
      */
     private void cancelHold() {
@@ -542,7 +542,7 @@ public class Zone1BoilerRoom extends Zone {
      * Dibuja la sala y sus elementos sin dibujar al jugador.
      *
      * @param graphics pincel para dibujar la sala
-     * @param agent jugador que se usa para saber que avisos mostrar
+     * @param agent jugador que se usa para saber qué avisos mostrar
      */
     @Override
     public synchronized void draw(Graphics graphics, Agent agent) {
@@ -551,12 +551,12 @@ public class Zone1BoilerRoom extends Zone {
 
     /**
      * Dibuja el piso y luego acomoda al jugador, los enemigos y los objetos
-     * para que se vean delante o detras segun su posicion.
-     * Al final muestra los avisos de las maquinas.
+     * para que se vean delante o detrás según su posición.
+     * Al final muestra los avisos de las máquinas.
      *
      * @param graphics pincel para dibujar el nivel
      * @param agent jugador de la sala
-     * @param drawAgent accion que dibuja al jugador cuando le toca
+     * @param drawAgent acción que dibuja al jugador cuando le toca
      */
     @Override
     public synchronized void drawScene(Graphics graphics, Agent agent, Runnable drawAgent) {
@@ -593,12 +593,12 @@ public class Zone1BoilerRoom extends Zone {
     }
 
     /**
-     * Muestra cuantos repuestos lleva cada caldera o fuga.
+     * Muestra cuántos repuestos lleva cada caldera o fuga.
      * Al acercarse, el jugador puede ver que pieza traer, cuando usar la E
-     * o si la maquina ya quedo reparada.
+     * o si la máquina ya quedó reparada.
      *
      * @param graphics pincel para dibujar los avisos
-     * @param agent jugador que se acerca a la maquina
+     * @param agent jugador que se acerca a la máquina
      */
     private void drawMachineLabels(Graphics graphics, Agent agent) {
         int nearby = getNearbyMachine(agent);
@@ -643,11 +643,11 @@ public class Zone1BoilerRoom extends Zone {
     }
 
     /**
-     * Dibuja sobre la maquina una barra verde que se llena
+     * Dibuja sobre la máquina una barra verde que se llena
      * mientras el jugador mantiene la E.
      *
      * @param graphics pincel para dibujar la barra
-     * @param area lugar que ocupa la maquina en el mapa
+     * @param area lugar que ocupa la máquina en el mapa
      */
     private void drawProgressBar(Graphics graphics, Rectangle area) {
         int barX = area.x + area.width / 2 - 50;
@@ -663,7 +663,7 @@ public class Zone1BoilerRoom extends Zone {
     /**
      * Revisa si las tres calderas y las cuatro fugas ya quedaron reparadas.
      *
-     * @return true cuando cada caldera recibio dos tuercas y cada fuga dos tubos
+     * @return true cuando cada caldera recibió dos tuercas y cada fuga dos tubos
      */
     @Override
     public synchronized boolean isCompleted() {

@@ -10,12 +10,15 @@ public class PlayerInputPanel {
     private JLabel nameLabel;
     private JTextField nameField;
 
+    /**
+     * @return panel principal
+     */
     public JPanel getMainPanel() {
         return mainPanel;
     }
 
     /**
-     * Obtiene el nombre que escribio el jugador
+     * Obtiene el nombre que escribió el jugador
      *
      * @return nombre del jugador
      */

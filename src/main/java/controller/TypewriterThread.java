@@ -4,7 +4,7 @@ import view.StoryPanel;
 
 /**
  * Clase que sirve para controlar el tiempo
- * en el que aparece el texto en la barra de informacion
+ * en el que aparece el texto en la barra de información
  * mediante hilos
  *
  * @author Mariana Ocampo
@@ -17,7 +17,7 @@ public class TypewriterThread extends Thread {
      */
     private boolean running;
     /**
-     * Palabras que se muestran en la barra de informacion
+     * Palabras que se muestran en la barra de información
      */
     private String text;
     /**
@@ -33,7 +33,7 @@ public class TypewriterThread extends Thread {
      * Crea el hilo inicializando sus valores
      *
      * @param panel el panel de la historia
-     * @param text  el texto que se muestra en la barra de informacion
+     * @param text  el texto que se muestra en la barra de información
      * @param audio controlador que reproduce el audio
      *
      */
@@ -46,7 +46,7 @@ public class TypewriterThread extends Thread {
     }
 
     /**
-     * Sobrescribe el metodo run de Thread para que muestre las letras una por una
+     * Sobrescribe el método run de Thread para que muestre las letras una por una
      */
     @Override
     public void run() {
@@ -71,7 +71,7 @@ public class TypewriterThread extends Thread {
     }
 
     /**
-     * Adelanta la animacion
+     * Adelanta la animación
      *
      */
     public void skip() {
@@ -80,7 +80,7 @@ public class TypewriterThread extends Thread {
 
     /**
      *
-     * @return retorna verdadero si la barra todavia esta escribiendo
+     * @return retorna verdadero si la barra todavía está escribiendo
      *
      */
     public boolean isTyping() {

@@ -25,7 +25,7 @@ public class StoryController extends KeyAdapter {
      * Crea la escena con la vista y el modelo
      *
      * @param panel  parte visual de los paneles
-     * @param scenes parte logica de la obtencion de imagenes y texto
+     * @param scenes parte lógica de la obtención de imágenes y texto
      * @param audio  sonido en la escena
      */
     public StoryController(StoryPanel panel, StoryScene[] scenes, AudioController audio) {
@@ -38,7 +38,7 @@ public class StoryController extends KeyAdapter {
     }
 
     /**
-     * Inicia la cinematica de manera que si
+     * Inicia la cinemática de manera que si
      * el jugador reinicia o vuelve a jugar
      * empiece desde el inicio
      */
@@ -76,7 +76,7 @@ public class StoryController extends KeyAdapter {
      * Guarda lo que se debe hacer cuando la historia
      * termine, por ejemplo ir al primer nivel
      *
-     * @param onFinish accion que se ejecuta al terminar la historia
+     * @param onFinish acción que se ejecuta al terminar la historia
      */
     public void setOnFinish(Runnable onFinish) {
         this.onFinish = onFinish;
@@ -96,7 +96,7 @@ public class StoryController extends KeyAdapter {
     }
 
     /**
-     * Metodo que escucha la tecla de adelantar, que es el espacio o el enter
+     * Método que escucha la tecla de adelantar, que es el espacio o el enter
      *
      * @param e the event to be processed
      */
@@ -110,27 +110,27 @@ public class StoryController extends KeyAdapter {
 
     /**
      * Avanza la historia cada vez que el jugador presiona la tecla de adelantar.
-     * Si la historia ya termino, no hace nada. Si el texto todavia se está
+     * Si la historia ya terminó, no hace nada. Si el texto todavía se está
      * escribiendo, lo muestra completo de una vez. Si no, pasa a la siguiente
      * línea de la escena; si la escena ya no tiene más líneas, pasa a la
      * siguiente escena, y si ya no hay más escenas, termina la historia.
      */
     public void next() {
-        if (finished) {                     //la historia ya termino
+        if (finished) {                     //la historia ya terminó
             return;
         }
-        if (typer.isTyping()) {             //texto aun escribiendose
-            typer.skip();                   //adelantar todoo
+        if (typer.isTyping()) {             //texto aún escribiéndose
+            typer.skip();                   //adelantar todo
 
         } else {
-            lineIndex++;                    //siguiente linea
+            lineIndex++;                    //siguiente línea
             if (lineIndex < scenes[sceneIndex].getCountLines()) {
-                showLine();                  //mientras todavia haya lineas, mostrar lineas
+                showLine();                  //mientras todavía haya líneas, mostrar líneas
             } else {
                 sceneIndex++;               //siguiente escena
-                lineIndex = 0;              //primera linea
+                lineIndex = 0;              //primera línea
                 if (sceneIndex < scenes.length) {
-                    showScene();            //todavia hay escenas
+                    showScene();            //todavía hay escenas
 
                 } else {
                     finishStory();          //terminar la historia

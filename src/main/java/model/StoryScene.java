@@ -2,7 +2,7 @@ package model;
 
 /**
  * Clase que guarda la lógica de las escenas,
- * guarda las lineas y la direccion en donde estan los recursos
+ * guarda las líneas y la dirección en donde están los recursos
  * visuales de la escena.
  *
  * @author Mariana Ocampo
@@ -17,7 +17,7 @@ public class StoryScene {
      * Crear una escena de la historia
      *
      * @param imagePath ruta de la imagen
-     * @param lines     numero de lineas que van en la barra de informacion
+     * @param lines     número de líneas que van en la barra de información
      *
      */
     public StoryScene(String imagePath, String[] lines) {
@@ -30,7 +30,7 @@ public class StoryScene {
      * Crear una escena pero con sonido
      *
      * @param imagePath ruta de la imagen
-     * @param lines     numero de lineas que van en la barra de informacion
+     * @param lines     número de líneas que van en la barra de información
      * @param sound     nombre del archivo .wav
      */
     public StoryScene(String imagePath, String[] lines, String sound) {
@@ -48,7 +48,7 @@ public class StoryScene {
 
     /**
      *
-     * @return la cantidad de lineas que hay en el guion
+     * @return la cantidad de líneas que hay en el guion
      */
     public int getCountLines() {
         return lines.length;
@@ -56,8 +56,8 @@ public class StoryScene {
 
     /**
      *
-     * @param index posicion de la linea en la barra de informacion
-     * @return el texto de esa linea
+     * @param index posición de la línea en la barra de información
+     * @return el texto de esa línea
      */
     public String getLine(int index) {
         return lines[index];

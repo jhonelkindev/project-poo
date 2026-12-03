@@ -7,8 +7,8 @@ import java.util.Map;
 
 /**
  * Representa al jugador.
- * Gestiona su posicion, movimiento, vidas y puntaje
- * y el cambio de sprite segun la direccion en la que se mueve.
+ * Gestiona su posición, movimiento, vidas y puntaje
+ * y el cambio de sprite según la dirección en la que se mueve.
  */
 public class Agent extends Entity {
     private String playerName;
@@ -43,10 +43,10 @@ public class Agent extends Entity {
     private long invulnerableUntil;
 
     /**
-     * Crea al agente en la posicion inicial con 3 vidas y carga sus sprites.
+     * Crea al agente en la posición inicial con 3 vidas y carga sus sprites.
      *
-     * @param x Coordenada horizontal inicial en pixeles.
-     * @param y Coordenada vertical inicial en pixeles.
+     * @param x Coordenada horizontal inicial en píxeles.
+     * @param y Coordenada vertical inicial en píxeles.
      */
     public Agent(double x, double y) {
         super(x, y, 48, 64, 1.4);
@@ -75,11 +75,11 @@ public class Agent extends Entity {
     }
 
     /**
-     * Desplaza al agente en perspectiva isomeytrica dentro de los limites del piso y actualiza su imagen.
+     * Desplaza al agente en perspectiva isométrica dentro de los límites del piso y actualiza su imagen.
      * Si no se presiona ninguna tecla, muestra el sprite quieto.
      *
-     * @param dx   Direccion horizontal.
-     * @param dy   Direccion vertical.
+     * @param dx   Dirección horizontal.
+     * @param dy   Dirección vertical.
      * @param zone Zona actual donde se mueve el jugador.
      */
     public void move(int dx, int dy, Zone zone) {
@@ -114,7 +114,7 @@ public class Agent extends Entity {
     }
 
     /**
-     * Selecciona el sprite correspondiente segun el movimiento del jugador
+     * Selecciona el sprite correspondiente según el movimiento del jugador
      *
      * @param isoX desplazamiento horizontal del jugador
      * @param isoY desplazamiento vertical del jugador
@@ -137,13 +137,16 @@ public class Agent extends Entity {
         lastDirection = currentSprite;
     }
 
+    /**
+     * No hace nada por ahora, el movimiento del jugador está en move
+     */
     @Override
     public void update() {
         // Reservado para futuras actualizaciones del jugador.
     }
 
     /**
-     * Calcula la velocidad: si lleva una pieza camina mas lento.
+     * Calcula la velocidad: si lleva una pieza camina más lento.
      *
      * @return Velocidad actual del jugador.
      */
@@ -197,8 +200,8 @@ public class Agent extends Entity {
     /**
      * Ubica al personaje directamente en una nueva coordenada del escenario.
      *
-     * @param x Nueva posicion horizontal en pixeles.
-     * @param y Nueva posicion vertical en pixeles.
+     * @param x Nueva posición horizontal en píxeles.
+     * @param y Nueva posición vertical en píxeles.
      */
     public void setPosition(double x, double y) {
         this.x = x;
@@ -270,7 +273,7 @@ public class Agent extends Entity {
     }
 
     /**
-     * Empieza la animacion de ataque hacia la ultima direccion en la que camino.
+     * Empieza la animación de ataque hacia la última dirección en la que camino.
      */
     public void startAttack() {
         attackEndTime = System.currentTimeMillis() + 1000;
@@ -278,16 +281,16 @@ public class Agent extends Entity {
     }
 
     /**
-     * Indica si el jugador esta atacando.
+     * Indica si el jugador está atacando.
      *
-     * @return true mientras dura la animacion de ataque.
+     * @return true mientras dura la animación de ataque.
      */
     public boolean isAttacking() {
         return System.currentTimeMillis() < attackEndTime;
     }
 
     /**
-     * Busca el sprite de ataque segun la ultima direccion en la que camino.
+     * Busca el sprite de ataque según la última dirección en la que camino.
      *
      * @return Sprite de ataque.
      */
@@ -307,25 +310,37 @@ public class Agent extends Entity {
         }
     }
 
+    /**
+     * @return nombre del jugador
+     */
     public String getPlayerName() {
         return playerName;
     }
 
+    /**
+     * @param playerName nombre que escribió el jugador
+     */
     public void setPlayerName(String playerName) {
         this.playerName = playerName;
     }
 
+    /**
+     * @return vidas que le quedan al jugador
+     */
     public int getLives() {
         return lives;
     }
 
+    /**
+     * @return puntaje del jugador
+     */
     public int getScore() {
         return score;
     }
 
     /**
      * Quita una vida al jugador, a menos que este en su tiempo de gracia
-     * despues de perder una vida no puede volver a perder una vida durante 1,5 s
+     * después de perder una vida no puede volver a perder una vida durante 1,5 s
      */
     public void loseLife() {
         if (lives > 0 && !isHurt() && !isWearingLeadSuit()) {
@@ -335,7 +350,7 @@ public class Agent extends Entity {
     }
 
     /**
-     * Indica si el jugador esta en su tiempo de gracia despues del golpe
+     * Indica si el jugador está en su tiempo de gracia después del golpe
      *
      * @return
      */

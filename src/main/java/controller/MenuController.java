@@ -9,7 +9,7 @@ import java.awt.event.ActionListener;
 
 
 /**
- * Clase que permite manejar los menus con el gamepad
+ * Clase que permite manejar los menús con el gamepad
  */
 public class MenuController implements ActionListener {
     private MainFrame mainFrame;
@@ -17,12 +17,17 @@ public class MenuController implements ActionListener {
     private Timer timer = new Timer(30, this);
     private JButton selected;
 
+    /**
+     * Crea el controlador del menú
+     *
+     * @param mainFrame ventana principal
+     */
     public MenuController(MainFrame mainFrame) {
         this.mainFrame = mainFrame;
     }
 
     /**
-     * Empieza a leer el gamepad en los menus
+     * Empieza a leer el gamepad en los menús
      */
     public void start() {
         if (timer.isRunning()) {
@@ -33,7 +38,7 @@ public class MenuController implements ActionListener {
     }
 
     /**
-     * Deja de leer el gamepad en los menus
+     * Deja de leer el gamepad en los menús
      */
     public void stop() {
         timer.stop();
@@ -70,7 +75,7 @@ public class MenuController implements ActionListener {
     }
 
     /**
-     * Pone el borde al boton seleccionado
+     * Pone el borde al botón seleccionado
      *
      * @param focused componente seleccionado
      */

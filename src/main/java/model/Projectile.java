@@ -5,7 +5,7 @@ import java.awt.*;
 
 /**
  * Proyectil radiactivo que dispara el Dr Uranio al jugador con el objetivo de
- * danarlo para que no pueda completar el nivel
+ * dañarlo para que no pueda completar el nivel
  *
  * @author Mariana Ocampo Cardona
  * @version 1.0
@@ -19,8 +19,8 @@ public class Projectile extends Entity {
     /**
      * Crea el proyectil que avanza directamente hacia el jugador
      *
-     * @param x      posicion horizontal
-     * @param y      posicion vertical
+     * @param x      posición horizontal
+     * @param y      posición vertical
      * @param target jugador
      */
 
@@ -37,7 +37,7 @@ public class Projectile extends Entity {
     }
 
     /**
-     * Envia el proyectil para que se mueva hacia el frente y si
+     * Envía el proyectil para que se mueva hacia el frente y si
      */
     @Override
     public void update() {
@@ -49,7 +49,7 @@ public class Projectile extends Entity {
     }
 
     /**
-     * Revisa si el proyectil toco al jugador
+     * Revisa si el proyectil tocó al jugador
      *
      * @param agent jugador
      * @return true si lo toc

@@ -2,6 +2,10 @@ package model;
 
 import java.awt.Rectangle;
 
+/**
+ * Enemigo que camina por la zona. Patrulla en una dirección al azar
+ * y persigue al jugador cuando está cerca. Si muerde o lo golpean, huye un rato
+ */
 public abstract class PatrollingEnemy extends Enemy {
     private int dirX;
     private int dirY;
@@ -9,11 +13,26 @@ public abstract class PatrollingEnemy extends Enemy {
     private boolean fleeing;
     private long fleeEndTime;
 
+    /**
+     * Crea el enemigo y le escoge una dirección al azar
+     *
+     * @param x      posición horizontal inicial
+     * @param y      posición vertical inicial
+     * @param width  ancho
+     * @param height alto
+     */
     protected PatrollingEnemy(double x, double y, int width, int height) {
         super(x, y, width, height, 0.8);
         chooseRandomDirection();
     }
 
+    /**
+     * Persigue al jugador si está a menos de 180 píxeles, si no camina
+     * en una dirección al azar. Si está huyendo se aleja del jugador
+     *
+     * @param agent jugador
+     * @param zone  zona actual
+     */
     @Override
     public void move(Agent agent, Zone zone) {
         if (!alive) {
@@ -68,6 +87,15 @@ public abstract class PatrollingEnemy extends Enemy {
         updateImage(goX, goY, moved);
     }
 
+    /**
+     * Revisa si el enemigo puede moverse a esa posición sin salirse
+     * del piso ni chocar con una máquina
+     *
+     * @param zone  zona actual
+     * @param nextX posición horizontal a revisar
+     * @param nextY posición vertical a revisar
+     * @return true si se puede mover
+     */
     private boolean canGo(Zone zone, double nextX, double nextY) {
         Rectangle body = new Rectangle((int) nextX, (int) nextY, width, height);
 
@@ -75,12 +103,22 @@ public abstract class PatrollingEnemy extends Enemy {
                 && zone.getFloorArea().contains(body);
     }
 
+    /**
+     * Escoge una dirección al azar y cuántos fotogramas caminar hacia ella
+     */
     private void chooseRandomDirection() {
         dirX = (int) (Math.random() * 3) - 1;
         dirY = (int) (Math.random() * 3) - 1;
         framesToTurn = 60 + (int) (Math.random() * 120);
     }
 
+    /**
+     * Calcula hacia donde moverse para llegar a un punto
+     *
+     * @param from posición actual
+     * @param to   posición a la que quiere llegar
+     * @return 1, -1 o 0 si ya está cerca
+     */
     private int directionTo(int from, int to) {
         if (to > from + 2) {
             return 1;
@@ -93,6 +131,10 @@ public abstract class PatrollingEnemy extends Enemy {
         return 0;
     }
 
+    /**
+     * @param agent jugador
+     * @return distancia entre el centro del enemigo y el del jugador
+     */
     private double distanceTo(Agent agent) {
         Rectangle player = agent.getBounds();
         Rectangle enemy = getBounds();
@@ -103,8 +145,18 @@ public abstract class PatrollingEnemy extends Enemy {
         );
     }
 
+    /**
+     * Cambia la imagen según la dirección, cada enemigo decide la suya
+     *
+     * @param goX   dirección horizontal
+     * @param goY   dirección vertical
+     * @param moved indica si se movió
+     */
     protected abstract void updateImage(int goX, int goY, boolean moved);
 
+    /**
+     * Revisa si ya se acabó el tiempo de huir
+     */
     @Override
     public void update() {
         if (fleeing && System.currentTimeMillis() >= fleeEndTime) {
@@ -112,12 +164,21 @@ public abstract class PatrollingEnemy extends Enemy {
         }
     }
 
+    /**
+     * Le quita una vida al jugador y huye un momento
+     *
+     * @param agent jugador mordido
+     */
     @Override
     public void bite(Agent agent) {
         agent.loseLife();
         flee(1500);
     }
 
+    /**
+     * Al golpearlo tiene la mitad de probabilidad de morir,
+     * si no muere huye 4 segundos
+     */
     @Override
     public void hit() {
         if (Math.random() < 0.5) {
@@ -127,11 +188,19 @@ public abstract class PatrollingEnemy extends Enemy {
         }
     }
 
+    /**
+     * Hace que el enemigo huya del jugador
+     *
+     * @param millis milisegundos que dura huyendo
+     */
     public void flee(int millis) {
         fleeing = true;
         fleeEndTime = System.currentTimeMillis() + millis;
     }
 
+    /**
+     * @return true si está vivo y no está huyendo
+     */
     @Override
     public boolean isDangerous() {
         return alive && !fleeing;

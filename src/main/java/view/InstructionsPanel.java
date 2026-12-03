@@ -7,7 +7,7 @@ import java.net.URL;
 
 /**
  * Vista de instrucciones del juego PROJECT REACTOR.
- * Muestra las reglas de cada seccion utilizando un formulario Swing.
+ * Muestra las reglas de cada sección utilizando un formulario Swing.
  */
 public class InstructionsPanel {
 
@@ -30,7 +30,7 @@ public class InstructionsPanel {
     private static final String BUTTON_PATH = "/menus/instrucciones_botones/";
 
     /**
-     * Configura los componentes y muestra las mecanicas al abrir la vista.
+     * Configura los componentes y muestra las mecánicas al abrir la vista.
      */
     public InstructionsPanel() {
         configureComponents();
@@ -46,7 +46,7 @@ public class InstructionsPanel {
     }
 
     /**
-     * Configura el titulo y el cuadro donde aparecen las instrucciones.
+     * Configura el título y el cuadro donde aparecen las instrucciones.
      */
     private void configureComponents() {
         navigationPanel.setOpaque(false);
@@ -98,13 +98,13 @@ public class InstructionsPanel {
         level3Button.addActionListener(e -> showLevel3());
         survivalButton.addActionListener(e -> showSurvival());
         rankingButton.addActionListener(e -> showRanking());
-        // El boton Volver se conectara desde MainFrame.
+        // El botón Volver se conectará desde MainFrame.
     }
 
     /**
-     * Coloca la imagen PNG en un JButton sin perder el estilo pixel art.
+     * Coloca la imagen PNG en un JButton sin perder el estilo píxel art.
      *
-     * @param button   boton al que se le asigna la imagen
+     * @param button   botón al que se le asigna la imagen
      * @param fileName nombre de la imagen dentro de resources
      * @param width    ancho de la imagen en pantalla
      * @param height   alto de la imagen en pantalla
@@ -151,10 +151,10 @@ public class InstructionsPanel {
     }
 
     /**
-     * Cambia el titulo y el texto del panel derecho.
+     * Cambia el título y el texto del panel derecho.
      *
-     * @param title        titulo de la seccion seleccionada
-     * @param instructions instrucciones de esa seccion
+     * @param title        título de la sección seleccionada
+     * @param instructions instrucciones de esa sección
      */
     private void showSection(String title, String instructions) {
         sectionTitleLabel.setText(title);
@@ -200,7 +200,7 @@ public class InstructionsPanel {
     }
 
     /**
-     * Muestra las instrucciones de la zona electrica.
+     * Muestra las instrucciones de la zona eléctrica.
      */
     private void showLevel2() {
         showSection("TRAINING: NIVEL 2",
@@ -253,7 +253,7 @@ public class InstructionsPanel {
     }
 
     /**
-     * Muestra como se ordenan los puntajes del ranking.
+     * Muestra cómo se ordenan los puntajes del ranking.
      */
     private void showRanking() {
         showSection("TRAINING: RANKING",
@@ -277,9 +277,9 @@ public class InstructionsPanel {
     }
 
     /**
-     * Devuelve el boton para regresar al menu.
+     * Devuelve el botón para regresar al menú.
      *
-     * @return boton Volver
+     * @return botón Volver
      */
     public JButton getBackButton() {
         return backButton;
@@ -288,7 +288,7 @@ public class InstructionsPanel {
     /**
      * Permite ejecutar esta vista por separado para probar el formulario.
      *
-     * @param args argumentos de ejecucion
+     * @param args argumentos de ejecución
      */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {

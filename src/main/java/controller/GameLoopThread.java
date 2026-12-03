@@ -181,8 +181,8 @@ public class GameLoopThread extends Thread {
      * Guarda el tiempo jugado y prepara la siguiente zona.
      *
      * @param nextZone zona a la que entra el jugador
-     * @param x        posicion horizontal de entrada
-     * @param y        posicion vertical de entrada
+     * @param x        posición horizontal de entrada
+     * @param y        posición vertical de entrada
      */
     private void changeZone(Zone nextZone, int x, int y) {
         previousLevelSeconds += timer.getSecondsPlayed();

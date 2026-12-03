@@ -4,6 +4,9 @@ import javax.swing.*;
 import java.awt.*;
 import java.net.URL;
 
+/**
+ * Pantalla de inicio con el título, los integrantes y los botones del menú
+ */
 public class WelcomePanel {
 
     private JPanel panel1;
@@ -21,20 +24,23 @@ public class WelcomePanel {
     private JLabel subjectLabel;
     private JLabel membersLabel;
 
+    /**
+     * Configura los textos, el logo y los botones del menú
+     */
     public WelcomePanel() {
 
-        // Los paneles auxiliares no deben tapar las imagenes de fondo.
+        // Los paneles auxiliares no deben tapar las imágenes de fondo.
         headerPanel.setOpaque(false);
         buttonColumn.setOpaque(false);
         panelBotones.setOpaque(false);
 
-        // Textos del menu
+        // Textos del menú
         configureLabels();
 
         // Logo de la universidad
         configureLogo();
 
-        // Imagenes de los botones
+        // Imágenes de los botones
         configureButton(iniciarButton, "btn_iniciar_hover.png");
         configureButton(rankingButton, "btn_ranking_hover.png");
         configureButton(instruccionesButton, "btn_instrucciones_hover.png");
@@ -58,7 +64,9 @@ public class WelcomePanel {
         });
     }
 
-    // Crea los paneles con sus imagenes
+    /**
+     * Crea los paneles con sus imágenes
+     */
     private void createUIComponents() {
 
         panel1 = new PanelImage(
@@ -70,11 +78,12 @@ public class WelcomePanel {
         );
     }
 
-    // Configura los textos de la ventana
-
+    /**
+     * Configura los textos de la ventana
+     */
     private void configureLabels() {
 
-        // Titulo principal
+        // Título principal
         JLnombreTitulo.setText("PROJECT REACTOR");
 
         JLnombreTitulo.setFont(
@@ -119,8 +128,9 @@ public class WelcomePanel {
     }
 
 
-    // Carga el logo de la universidad
-
+    /**
+     * Carga el logo de la universidad
+     */
     private void configureLogo() {
 
         String path = "/menus/logoUAM/logoUAM.png";
@@ -162,7 +172,12 @@ public class WelcomePanel {
     }
 
 
-    // Configura la imagen de cada boton
+    /**
+     * Configura la imagen de cada botón
+     *
+     * @param button   botón que se configura
+     * @param fileName nombre de la imagen
+     */
     private void configureButton(JButton button, String fileName) {
 
         String path = "/menus/botones_menu/" + fileName;
@@ -197,27 +212,46 @@ public class WelcomePanel {
         button.setVerticalAlignment(SwingConstants.CENTER);
     }
 
+    /**
+     * @return panel principal
+     */
     public JPanel getPanel1() {
         return panel1;
     }
 
+    /**
+     * @return botón de iniciar
+     */
     public JButton getStartButton() {
         return iniciarButton;
     }
 
+    /**
+     * @return botón del ranking
+     */
     public JButton getRankingButton() {
         return rankingButton;
     }
 
+    /**
+     * @return botón de instrucciones
+     */
     public JButton getInstructionsButton() {
         return instruccionesButton;
     }
 
+    /**
+     * @return botón de salir
+     */
     public JButton getExitButton() {
         return salirButton;
     }
 
-    // Main temporal para probar el menu
+    /**
+     * Main temporal para probar el menú
+     *
+     * @param args argumentos de ejecución
+     */
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(() -> {

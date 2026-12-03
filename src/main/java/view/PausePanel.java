@@ -19,7 +19,7 @@ public class PausePanel {
     private JLabel titleLabel;
 
     /**
-     * Pone el titulo y las imagenes de los botones
+     * Pone el título y las imágenes de los botones
      */
     public PausePanel() {
         
@@ -33,6 +33,12 @@ public class PausePanel {
         configureButton(exitButton, "btn_salir_pausa_hover.png");
     }
 
+    /**
+     * Pone la imagen del botón y le quita el borde
+     *
+     * @param button   botón que se configura
+     * @param fileName nombre de la imagen
+     */
     private void configureButton(JButton button, String fileName) {
         String path = "/menus/botones_pausa/" + fileName;
         URL imageURL = getClass().getResource(path);
@@ -64,7 +70,7 @@ public class PausePanel {
 
     /**
      *
-     * @return boton de continuar
+     * @return botón de continuar
      */
     public JButton getContinueButton() {
         return continueButton;
@@ -72,7 +78,7 @@ public class PausePanel {
 
     /**
      *
-     * @return boton de instrucciones
+     * @return botón de instrucciones
      */
     public JButton getInstructionsButton() {
         return instructionsButton;
@@ -80,12 +86,15 @@ public class PausePanel {
 
     /**
      *
-     * @return boton de salida al menu principal
+     * @return botón de salida al menú principal
      */
     public JButton getExitButton() {
         return exitButton;
     }
 
+    /**
+     * Crea el panel de fondo desde el formulario de IntelliJ
+     */
     private void createUIComponents() {
         mainPanel = new PanelImage("/menus/fondo_pausa.png");
     }

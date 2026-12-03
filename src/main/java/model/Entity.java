@@ -7,11 +7,11 @@ import java.awt.*;
  */
 public abstract class Entity {
     /**
-     * Posicion horizontal
+     * Posición horizontal
      */
     protected double x;
     /**
-     * Posicion vertical
+     * Posición vertical
      */
     protected double y;
     /**
@@ -23,15 +23,15 @@ public abstract class Entity {
      */
     protected int height;
     /**
-     * Pixeles que avanza en cada fotograma
+     * Píxeles que avanza en cada fotograma
      */
     protected double speed;
 
     /**
-     * Crea la entidad con su posicion tamaño y velocidad
+     * Crea la entidad con su posición tamaño y velocidad
      *
-     * @param x      posicion horizontal
-     * @param y      posicion vertical
+     * @param x      posición horizontal
+     * @param y      posición vertical
      * @param width  ancho del sprite
      * @param height alto del sprite
      * @param speed  velocidad de movimiento
@@ -45,26 +45,26 @@ public abstract class Entity {
     }
 
     /**
-     * Actualiza la entidad en cada fotograma, cada clase hija decide que hace
+     * Actualiza la entidad en cada fotograma, cada clase hija decide qué hace
      */
     public abstract void update();
 
 
     /**
-     * Obtiene el area que ocupan los pies
+     * Obtiene el área que ocupan los pies
      *
-     * @return Rectangulo de los pies en la posicion actual.
+     * @return Rectángulo de los pies en la posición actual.
      */
     public Rectangle getBounds() {
         return getBoundsAt(x, y);
     }
 
     /**
-     * Obtiene el área que ocupara la entidad en otra posicon, sirve para revisar si se puede mover antes de moverse
+     * Obtiene el área que ocupara la entidad en otra posición, sirve para revisar si se puede mover antes de moverse
      *
-     * @param nextX posicion horizontal a revisar
-     * @param nextY posicion vertical a revisar
-     * @return rectangulo de la entidad en esa posicion
+     * @param nextX posición horizontal a revisar
+     * @param nextY posición vertical a revisar
+     * @return rectángulo de la entidad en esa posición
      */
     public Rectangle getBoundsAt(double nextX, double nextY) {
         int footHeight = height / 3;
@@ -78,7 +78,7 @@ public abstract class Entity {
     }
 
     /**
-     * @return posicion horizontal
+     * @return posición horizontal
      */
     public int getX() {
         return (int) x;
@@ -86,21 +86,21 @@ public abstract class Entity {
     }
 
     /**
-     * @param x nueva posicon en horizontal
+     * @param x nueva posición en horizontal
      */
     public void setX(double x) {
         this.x = x;
     }
 
     /**
-     * @return posicion vertical
+     * @return posición vertical
      */
     public int getY() {
         return (int) y;
     }
 
     /**
-     * @param y nueva posicion vertical
+     * @param y nueva posición vertical
      */
     public void setY(double y) {
         this.y = y;
@@ -121,7 +121,7 @@ public abstract class Entity {
     }
 
     /**
-     * @return alto de sptite
+     * @return alto de sprite
      */
     public int getHeight() {
         return height;
@@ -135,7 +135,7 @@ public abstract class Entity {
     }
 
     /**
-     * @return velocidad de movimieto
+     * @return velocidad de movimiento
      */
     public double getSpeed() {
         return speed;

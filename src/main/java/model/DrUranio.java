@@ -7,9 +7,9 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
- * Jefe final del juego, hace aparicion en el nivel 3, su mecanica consiste en
+ * Jefe final del juego, hace aparición en el nivel 3, su mecánica consiste en
  * estar fuera del mapa y disparar proyectiles con el fin de dificultarle al
- * jugador meter las barras en el nucleo
+ * jugador meter las barras en el núcleo
  *
  * @author Mariana Ocampo Cardona
  * @version 1.0
@@ -70,21 +70,21 @@ public class DrUranio extends Enemy {
     /**
      * Aturdir al DrUranio
      *
-     * @param millis duracion del aturdimiento
+     * @param millis duración del aturdimiento
      */
     public void stun(int millis) {
         stunnedUntil = System.currentTimeMillis() + millis;
     }
 
     /**
-     * Indica si el enemigo esta aturdido
+     * Indica si el enemigo está aturdido
      */
     public boolean isStunned() {
         return stunnedUntil > System.currentTimeMillis();
     }
 
     /**
-     * Dispara mas rapido cuando el nucleo ya tiene dos barras
+     * Dispara más rápido cuando el núcleo ya tiene dos barras
      *
      */
     public void enrage() {
@@ -98,10 +98,16 @@ public class DrUranio extends Enemy {
     public void hit() {
 
     }
+    /**
+     * El doctor no se actualiza aquí, su movimiento está en move
+     */
     @Override
     public void update() {
 
     }
+    /**
+     * @return false, el doctor no hace daño al tocarlo
+     */
     @Override
     public boolean isDangerous(){
         return false;
@@ -117,9 +123,9 @@ public class DrUranio extends Enemy {
     }
 
     /**
-     * Dibuja al cientifico afuera del mapa
+     * Dibuja al científico afuera del mapa
      *
-     * @param g Contexto grafico de Swing
+     * @param g Contexto gráfico de Swing
      */
     @Override
     public void draw(Graphics g) {

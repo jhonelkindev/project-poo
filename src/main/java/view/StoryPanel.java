@@ -9,7 +9,7 @@ import java.net.URL;
 
 /**
  * Clase que dibuja el panel con la imagen y su texto pero no decide
- * temas de la logica y tampoco controla el hilo que anima las letras
+ * temas de la lógica y tampoco controla el hilo que anima las letras
  *
  * @author Mariana Ocampo
  * @version 1.0
@@ -20,7 +20,7 @@ public class StoryPanel extends JPanel {
      */
     private Image imagenFondo;
     /**
-     * Texto que va en la barrita de informacion
+     * Texto que va en la barrita de información
      */
     private JTextArea textArea;
     /**
@@ -33,7 +33,7 @@ public class StoryPanel extends JPanel {
     private JLabel hintLabel;
 
     /**
-     * Crea el panel y le mete la imagen y la barra de informacion
+     * Crea el panel y le mete la imagen y la barra de información
      */
     public StoryPanel() {
         setPreferredSize(new Dimension(1280, 720));
@@ -46,8 +46,8 @@ public class StoryPanel extends JPanel {
         bottomBar.setBackground(new Color(27, 24, 24));
         textArea.setEditable(false); //no se pueden editar las palabras escritas en el panel
         textArea.setFocusable(false);
-        textArea.setLineWrap(true); //si el texto es largo, cambia de linea en lugar de salirse del cuadrito
-        textArea.setWrapStyleWord(true); // en vez de escribir reac-tor cambia la linea
+        textArea.setLineWrap(true); //si el texto es largo, cambia de línea en lugar de salirse del cuadrito
+        textArea.setWrapStyleWord(true); // en vez de escribir reac-tor cambia la línea
         textArea.setFont(new Font("Monospaced", Font.BOLD, 22));
         textArea.setForeground(new Color(180, 255, 120));
         textArea.setBackground(new Color(15, 18, 22));
@@ -64,7 +64,7 @@ public class StoryPanel extends JPanel {
     }
 
     /**
-     * Pone la imagen de fondo, si no encuentra el path o esta dañado, captura la excepcion
+     * Pone la imagen de fondo, si no encuentra el path o está dañado, captura la excepción
      * y la muestra al usuario
      *
      * @param imagePath ruta de la imagen
@@ -89,10 +89,10 @@ public class StoryPanel extends JPanel {
     }
 
     /**
-     * Mete dentro de la barra de informacion el texto que le llega
-     * como parametro
+     * Mete dentro de la barra de información el texto que le llega
+     * como parámetro
      *
-     * @param text texto que va en la barra de informacion
+     * @param text texto que va en la barra de información
      */
     public void showText(String text) {
         textArea.setText(text);

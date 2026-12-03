@@ -7,8 +7,8 @@ import java.util.List;
 
 /**
  * Nivel 3, en esta clase se dibujan todos los powerites
- * el mapa y las maquinas, definen las mecanicas, el temporizador,
- * las mecanicas del villano, como ganar y perder.
+ * el mapa y las máquinas, definen las mecánicas, el temporizador,
+ * las mecánicas del villano, como ganar y perder.
  *
  * @author Mariana Ocampo
  * @version 1.0
@@ -34,34 +34,34 @@ public class Zone3CoreRoom extends Zone {
             new Rectangle(600, 560, 66, 88)
     };
     /**
-     * Valvulas para estabilizar el reactor
+     * Válvulas para estabilizar el reactor
      */
     private Rectangle[] valves = {
             new Rectangle(150, 420, 64, 64),
             new Rectangle(560, 200, 64, 64),
             new Rectangle(1080, 400, 64, 64)
     };
-    /** Imagenes */
+    /** Imágenes */
     /**
      * Fondo
      */
     private Image backgroundImg;
     /**
-     * Nucleo
+     * Núcleo
      */
     private Image[] coreImgs;
     /**
-     * Sprites de los dispensadores cuando tienen las barras en ellas y vacias
+     * Sprites de los dispensadores cuando tienen las barras en ellas y vacías
      */
     private Image[] dispenserFullImgs;
     private Image dispenserEmptyImg;
     /**
-     * Valvulas de refrigeracion
+     * Válvulas de refrigeración
      */
     private Image valveClosedImg;
     private Image valveOpenImg;
     /**
-     * Valvulas que tiene el jugador en la mano
+     * Válvulas que tiene el jugador en la mano
      */
     private Image[] rodImgs;
 
@@ -120,8 +120,8 @@ public class Zone3CoreRoom extends Zone {
     private Image beaconImg;
 
     /**
-     * Constructor que crea las maquinas donde tienen que estar
-     * junto con los dispensadores y las valvulas
+     * Constructor que crea las máquinas donde tienen que estar
+     * junto con los dispensadores y las válvulas
      */
     public Zone3CoreRoom() {
         super("Zona 3: Nucleo del Reactor");
@@ -141,6 +141,9 @@ public class Zone3CoreRoom extends Zone {
 
     }
 
+    /**
+     * Carga las imágenes del nivel
+     */
     private void loadImages() {
         backgroundImg = loadImage("/mapas_niveles/nivel3_fondo.png");
         consoleOnImg = loadImage(FRAMES + "consola/consola_prendida.png");
@@ -178,7 +181,7 @@ public class Zone3CoreRoom extends Zone {
 
 
     /**
-     * ubica las bases de los dispensadores y el nucleo para que existan las colisiones
+     * ubica las bases de los dispensadores y el núcleo para que existan las colisiones
      */
     private void placedMachines() {
         Polygon coreBase = new Polygon(
@@ -200,7 +203,7 @@ public class Zone3CoreRoom extends Zone {
     }
 
     /**
-     * Ubica las tres valvulas de refrigeracion
+     * Ubica las tres válvulas de refrigeración
      */
     private void placedValves() {
         Polygon valveBase = new Polygon(
@@ -237,7 +240,7 @@ public class Zone3CoreRoom extends Zone {
         return enemies;
     }
     /**
-     * Ubica las decoraciones en el nucleo
+     * Ubica las decoraciones en el núcleo
      *
      */
     /**
@@ -254,22 +257,22 @@ public class Zone3CoreRoom extends Zone {
                 new int[]{9, 24, 39, 24},
                 new int[]{38, 46, 38, 30}, 4);
 
-        // Pared izquierda (arriba): tuberia + condensador
+        // Pared izquierda (arriba): tubería + condensador
         addDecoration(new Decoration(pipesImg, new Rectangle(450, 200, 64, 64), boxBase));
         addDecoration(new Decoration(condensersImg, new Rectangle(395, 230, 64, 64), boxBase));
 
-        // Pared derecha (arriba): condensador + tuberia
+        // Pared derecha (arriba): condensador + tubería
         addDecoration(new Decoration(condensersImg, new Rectangle(740, 195, 64, 64), boxBase));
         addDecoration(new Decoration(pipesImg, new Rectangle(800, 216, 64, 64), boxBase));
 
-        // Rincon de abajo a la izquierda: deposito de residuos
+        // Rincón de abajo a la izquierda: depósito de residuos
         addDecoration(new Decoration(wasteImg, new Rectangle(170, 470, 48, 48), wasteBase));
         addDecoration(new Decoration(wasteImg, new Rectangle(215, 490, 48, 48), wasteBase));
         addDecoration(new Decoration(wasteImg, new Rectangle(180, 505, 48, 48), wasteBase));
         addDecoration(new Decoration(barrierImg, new Rectangle(250, 500, 64, 64), boxBase));
         addDecoration(new Decoration(beaconImg, new Rectangle(140, 450, 32, 48)));
 
-        // Rincon de abajo a la derecha: mantenimiento
+        // Rincón de abajo a la derecha: mantenimiento
         addDecoration(new Decoration(platformImg, new Rectangle(930, 500, 96, 64), platformBase));
         addDecoration(new Decoration(condensersImg, new Rectangle(1030, 480, 64, 64), boxBase));
         addDecoration(new Decoration(beaconImg, new Rectangle(900, 480, 32, 48)));
@@ -280,7 +283,7 @@ public class Zone3CoreRoom extends Zone {
     }
 
     /**
-     * Determina en que orden se ponen las barras de colores
+     * Determina en qué orden se ponen las barras de colores
      */
     private void chooseRodOrder() {
         for (int i = 0; i < ROD_COLORS.length; i++) {
@@ -290,14 +293,14 @@ public class Zone3CoreRoom extends Zone {
     }
 
     /**
-     * Accion de la tecla E: quitar las barras, las inserta en el nucleo y abre las valvulas
+     * Acción de la tecla E: quitar las barras, las inserta en el núcleo y abre las válvulas
      *
      * @param agent Jugador activo
      */
     @Override
     public void action(Agent agent) {
         boolean newPress = !wasHolding;
-        //meter seguro en el nucleo, e tres veces despues de meter la barra
+        //meter seguro en el núcleo, e tres veces después de meter la barra
         if (locking) {
             if (newPress && isNear(agent, core)) {
                 lockPresses++;
@@ -345,7 +348,7 @@ public class Zone3CoreRoom extends Zone {
                 return;
             }
         }
-        //en un valvula cerrada e 2s para abrirla
+        //en un válvula cerrada e 2s para abrirla
         for (int i = 0; i < valves.length; i++) {
             if (!openValves[i] && isNear(agent, valves[i])) {
 
@@ -364,7 +367,7 @@ public class Zone3CoreRoom extends Zone {
     /**
      * Usa una consola, esta aturde al DrUranio 5 segundos y se apaga
      *
-     * @param index posicion de la consola
+     * @param index posición de la consola
      */
     private void useConsole(int index) {
         usedConsoles[index] = true;
@@ -376,7 +379,7 @@ public class Zone3CoreRoom extends Zone {
     /**
      * Saca la barra y la agrega a lo que lleva el jugador
      *
-     * @param index Posicion del dispensador
+     * @param index Posición del dispensador
      *
      */
     private void extractRod(int index) {
@@ -389,7 +392,7 @@ public class Zone3CoreRoom extends Zone {
     }
 
     /**
-     * Termina de poner la barra despues de poner el seguro
+     * Termina de poner la barra después de poner el seguro
      *
      */
     private void finishInsertion() {
@@ -405,9 +408,9 @@ public class Zone3CoreRoom extends Zone {
     }
 
     /**
-     * Abre una valvula de refrigeracion de forma permanente
+     * Abre una válvula de refrigeración de forma permanente
      *
-     * @param index posicion de la valvula
+     * @param index posición de la válvula
      */
     private void openValve(int index) {
         openValves[index] = true;
@@ -428,7 +431,7 @@ public class Zone3CoreRoom extends Zone {
     }
 
     /**
-     * indica si el jugador lleva la barra del color que es al nucleo acerta en el turno
+     * indica si el jugador lleva la barra del color que es al núcleo acierta en el turno
      *
      * @return true si lleva la barra correcta
      */
@@ -510,9 +513,9 @@ public class Zone3CoreRoom extends Zone {
     }
 
     /**
-     * Busca la imagen del nucleo en los colores que corresponden
+     * Busca la imagen del núcleo en los colores que corresponden
      *
-     * @return Imagen del nucleo con las barras insertadas
+     * @return Imagen del núcleo con las barras insertadas
      */
     private Image loadCoreImage() {
         String name = "nucleo";
@@ -527,10 +530,10 @@ public class Zone3CoreRoom extends Zone {
     }
 
     /**
-     * Cuenta el tiempo que el juegador presiona la E
+     * Cuenta el tiempo que el jugador presiona la E
      *
      * @param millis tiempo que se debe mantener la E
-     * @param area   maquina que se esta usando
+     * @param area   máquina que se está usando
      * @return true cuando ya se tuvo la E el tiempo necesario
      */
     private boolean holdE(int millis, Rectangle area) {
@@ -545,11 +548,11 @@ public class Zone3CoreRoom extends Zone {
     }
 
     /**
-     * Comprueba si el jugador esta cerca de un area del nucleo (mapa)
+     * Comprueba si el jugador está cerca de un área del núcleo (mapa)
      *
      * @param agent jugador
-     * @param area  Area de la maquina
-     * @return true si el jugador esta cerca
+     * @param area  Área de la máquina
+     * @return true si el jugador está cerca
      */
     public boolean isNear(Agent agent, Rectangle area) {
         Rectangle playerArea = new Rectangle(agent.getX() - 20, agent.getY() - 20,
@@ -562,7 +565,7 @@ public class Zone3CoreRoom extends Zone {
     /**
      * Comprueba que ambos pies queden dentro de las paredes de la sala.
      *
-     * @param feet Rectangulo de los pies en la posicion propuesta.
+     * @param feet Rectángulo de los pies en la posición propuesta.
      * @return true si toda la base del jugador cabe en el piso.
      */
     @Override
@@ -570,6 +573,11 @@ public class Zone3CoreRoom extends Zone {
         return floorArea.contains(feet);
     }
 
+    /**
+     * Reinicia la barra de progreso si se soltó E
+     *
+     * @param agent jugador
+     */
     @Override
     public void update(Agent agent) {
         if (!holding) {
@@ -582,7 +590,7 @@ public class Zone3CoreRoom extends Zone {
     /**
      * Dibuja todos los items del nivel 3
      *
-     * @param graphics Contexto grafico de Swing.
+     * @param graphics Contexto gráfico de Swing.
      * @param agent    Jugador activo.
      */
     @Override
@@ -592,6 +600,14 @@ public class Zone3CoreRoom extends Zone {
         drawMessages(graphics);
     }
 
+    /**
+     * Dibuja el nivel con el jugador en orden de profundidad,
+     * las barras que lleva, el doctor y los mensajes
+     *
+     * @param graphics  pincel para dibujar
+     * @param agent     jugador
+     * @param drawAgent acción que dibuja al jugador
+     */
     @Override
     public void drawScene(Graphics graphics, Agent agent, Runnable drawAgent) {
         drawBackground(graphics);
@@ -658,7 +674,7 @@ public class Zone3CoreRoom extends Zone {
 
     /**
      * Escribe de manera intuitiva para el jugador lo que debe hacer cuando
-     * se aproxima a una maquina y tambien el nombre de las maquinas
+     * se aproxima a una máquina y también el nombre de las máquinas
      *
      * @param graphics pincel
      * @param agent    jugador
@@ -723,9 +739,9 @@ public class Zone3CoreRoom extends Zone {
      * Escribe la pista encima del objeto que la brinda
      *
      * @param graphics pincel
-     * @param title    nombre de la maquina
+     * @param title    nombre de la máquina
      * @param hint     que debe hacer el jugador
-     * @param area     espacio que ocupa la maquina
+     * @param area     espacio que ocupa la máquina
      */
     private void drawLabel(Graphics graphics, String title, String hint, Rectangle area) {
         graphics.setFont(new Font("Arial", Font.BOLD, 14));
@@ -779,7 +795,7 @@ public class Zone3CoreRoom extends Zone {
     /**
      * Texto con el avance del nivel para completarlo
      *
-     * @return barras, orden, valvulas y la barra que lleva el jugador
+     * @return barras, orden, válvulas y la barra que lleva el jugador
      */
     @Override
     public String getObjectiveText() {
@@ -803,7 +819,7 @@ public class Zone3CoreRoom extends Zone {
     /**
      * Indica si la zona fue completada
      *
-     * @return true si el nucleo tiene 3 barras
+     * @return true si el núcleo tiene 3 barras
      */
     @Override
     public boolean isCompleted() {

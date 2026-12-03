@@ -8,7 +8,7 @@ import java.awt.*;
  */
 public class RadioactivedRat extends PatrollingEnemy {
     /**
-     * Imagenes de la rata caminando en cada dirección
+     * Imágenes de la rata caminando en cada dirección
      */
     private Image walkUp;
     private Image walkDown;
@@ -22,10 +22,10 @@ public class RadioactivedRat extends PatrollingEnemy {
     private Image currentImage;
 
     /**
-     * Crea la rata y carga sus imagenes
+     * Crea la rata y carga sus imágenes
      *
-     * @param x posicion hrizontal vertical
-     * @param y posicion vertical inical
+     * @param x posición horizontal vertical
+     * @param y posición vertical inicial
      */
     public RadioactivedRat(double x, double y) {
         super(x, y, 44, 40);
@@ -47,7 +47,7 @@ public class RadioactivedRat extends PatrollingEnemy {
     /**
      * Dibuja la rata con su sombra, si está muerta la dibuja patas arriba
      *
-     * @param graphics Contexto grafco de Swing
+     * @param graphics Contexto gráfico de Swing
      */
     @Override
     public void draw(Graphics graphics) {
@@ -75,11 +75,11 @@ public class RadioactivedRat extends PatrollingEnemy {
     }
 
     /**
-     * Cambia la imagen segun la direccion en la que camina
+     * Cambia la imagen según la dirección en la que camina
      *
-     * @param goX   direccion horizontal, negativa a la izquierda y positiva a la derecha
-     * @param goY   direccion vertical, negativa hacia arriba y positiva hacia abajo
-     * @param moved indica si la rata se movio
+     * @param goX   dirección horizontal, negativa a la izquierda y positiva a la derecha
+     * @param goY   dirección vertical, negativa hacia arriba y positiva hacia abajo
+     * @param moved indica si la rata se movió
      */
     @Override
     protected void updateImage(int goX, int goY, boolean moved) {

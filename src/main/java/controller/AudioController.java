@@ -15,7 +15,7 @@ public class AudioController {
 
 
     /**
-     * Parar la musica
+     * Parar la música
      */
     public void stopMusic() {
         if (music != null) {
@@ -30,7 +30,7 @@ public class AudioController {
     /**
      * Carga un archivo de sonido, si algo malo sucede
      * con el archivo se atrapa con las excepciones
-     * que estan en el metodo
+     * que están en el método
      *
      * @param fileName nombre del .wav
      * @return el sonido o null cuando no se pudo
@@ -80,8 +80,8 @@ public class AudioController {
     }
 
     /**
-     * Reproduce una cancion indefinidamente, como por ejemplo
-     * la cancion de fondo en los niveles
+     * Reproduce una canción indefinidamente, como por ejemplo
+     * la canción de fondo en los niveles
      *
      * @param fileName nombre del archivo .wav
      */
@@ -114,11 +114,11 @@ public class AudioController {
     }
 
     /**
-     * Baja el volumen de un clip para que la musica
+     * Baja el volumen de un clip para que la música
      * no tape los efectos
      *
      * @param clip     sonido al que se le baja el volumen
-     * @param decibels cuanto se baja, en negativo
+     * @param decibels cuánto se baja, en negativo
      */
     private void lowerVolume(Clip clip, float decibels) {
         if (clip.isControlSupported(FloatControl.Type.MASTER_GAIN)) {

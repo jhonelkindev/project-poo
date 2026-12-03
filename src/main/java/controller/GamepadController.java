@@ -4,7 +4,7 @@ import com.studiohartman.jamepad.ControllerManager;
 import com.studiohartman.jamepad.ControllerState;
 
 /**
- * Clase que lee los botones del gamepad usando la libreria de jamepad
+ * Clase que lee los botones del gamepad usando la librería de jamepad
  */
 public class GamepadController {
     /**
@@ -12,7 +12,7 @@ public class GamepadController {
      */
     private ControllerManager manager;
     /**
-     * Botones presionados en el último momento que se leyo el gamepad
+     * Botones presionados en el último momento que se leyó el gamepad
      */
     private ControllerState state;
 
@@ -31,7 +31,7 @@ public class GamepadController {
     }
 
     /**
-     * Lee como estan los botones en el momento
+     * Lee cómo están los botones en el momento
      */
     public void update() {
         if (manager != null) {
@@ -114,21 +114,21 @@ public class GamepadController {
     }
 
     /**
-     * @return true en el momento en que se presiona arriba en la cruz en un menu
+     * @return true en el momento en que se presiona arriba en la cruz en un menú
      */
     public boolean isMenuUp() {
         return state != null && state.dpadUpJustPressed;
     }
 
     /**
-     * @return true en el momento en que se presiona abajo en la cruz en un menu
+     * @return true en el momento en que se presiona abajo en la cruz en un menú
      */
     public boolean isMenuDown() {
         return state != null && state.dpadDownJustPressed;
     }
 
     /**
-     * @return true en el momento en que se presiona A para entrar a una opcion
+     * @return true en el momento en que se presiona A para entrar a una opción
      */
     public boolean isAccept() {
         return state != null && state.aJustPressed;

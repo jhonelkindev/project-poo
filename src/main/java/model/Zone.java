@@ -7,7 +7,7 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * Clase abstracta para las zonas de la planta, guarda el piso, los objetos, los enemigos y las decoraciones de cada nievl
+ * Clase abstracta para las zonas de la planta, guarda el piso, los objetos, los enemigos y las decoraciones de cada nivel
  */
 public abstract class Zone {
     /**
@@ -27,16 +27,16 @@ public abstract class Zone {
      */
     protected final List<Enemy> enemies = new ArrayList<>();
     /**
-     * Máquinas y objetos que adornan la zoa
+     * Máquinas y objetos que adornan la zona
      */
     private List<Decoration> decorations = new ArrayList<>();
     /**
-     * Obstaculos que el jugador no puede atravesar
+     * Obstáculos que el jugador no puede atravesar
      */
     private CollisionMap collisionMap = new CollisionMap();
 
     /**
-     * Crea la zona con el piso en la vista isometrica
+     * Crea la zona con el piso en la vista isométrica
      *
      * @param zoneName nombre de la zona
      */
@@ -59,15 +59,15 @@ public abstract class Zone {
     /**
      * Dibuja la zona
      *
-     * @param graphics contexto grafico de swing
+     * @param graphics contexto gráfico de swing
      * @param agent    jugador
      */
     public abstract void draw(Graphics graphics, Agent agent);
 
     /**
-     * Indica si ya se cuplieron los objetivos de la zona
+     * Indica si ya se cumplieron los objetivos de la zona
      *
-     * @return true si el nivel esta completado
+     * @return true si el nivel está completado
      */
     public abstract boolean isCompleted();
 
@@ -110,9 +110,9 @@ public abstract class Zone {
     }
 
     /**
-     * Agrega una decoracion y, si tiene base, la vuelve obstaculo
+     * Agrega una decoración y, si tiene base, la vuelve obstáculo
      *
-     * @param decoration decoracion que se agrega
+     * @param decoration decoración que se agrega
      */
     protected void addDecoration(Decoration decoration) {
         decorations.add(decoration);
@@ -123,7 +123,7 @@ public abstract class Zone {
     }
 
     /**
-     * Ordena las decoraciones de atras hacia adelante para que se dibujen en el orden correcto
+     * Ordena las decoraciones de atrás hacia adelante para que se dibujen en el orden correcto
      */
     protected void sortDecorationsByDepth() {
         decorations.sort(Comparator.comparingInt(Decoration::getDepth));
@@ -132,7 +132,7 @@ public abstract class Zone {
     /**
      * Dibuja todas las decoraciones
      *
-     * @param graphics contexto grafico de swing
+     * @param graphics contexto gráfico de swing
      */
     protected void drawDecorations(Graphics graphics) {
         for (Decoration decoration : decorations) {
@@ -143,9 +143,9 @@ public abstract class Zone {
     /**
      * Dibuja las decoraciones junto con el jugador, en zonas sin enemigos
      *
-     * @param graphics  contexto grafico de swing
+     * @param graphics  contexto gráfico de swing
      * @param agent     jugador
-     * @param drawAgent accion que dibuja al jugador
+     * @param drawAgent acción que dibuja al jugador
      */
     protected void drawDecorationsWithAgent(Graphics graphics, Agent agent,
                                             Runnable drawAgent) {
@@ -153,12 +153,12 @@ public abstract class Zone {
     }
 
     /**
-     * Dibuja las decoraciones, el jugador y los enemigos en orden de profundida, para que quien este más
+     * Dibuja las decoraciones, el jugador y los enemigos en orden de profundidad, para que quien esté más
      * abajo en la pantalla se vea por delante
      *
-     * @param graphics  contexto grafico de swing
+     * @param graphics  contexto gráfico de swing
      * @param agent     jugador
-     * @param drawAgent accion que dibuja al jugador
+     * @param drawAgent acción que dibuja al jugador
      * @param enemies   enemigos que se dibujan
      */
     protected void drawDecorationsWithAgent(Graphics graphics, Agent agent,
@@ -214,9 +214,9 @@ public abstract class Zone {
     }
 
     /**
-     * Agrega un obstaculo al mapa de colisiones
+     * Agrega un obstáculo al mapa de colisiones
      *
-     * @param obstacle forma del obstaculo
+     * @param obstacle forma del obstáculo
      */
     protected void addObstacle(Shape obstacle) {
         collisionMap.addObstacle(obstacle);
@@ -226,7 +226,7 @@ public abstract class Zone {
      * Revisa si el jugador puede pararse en ese lugar
      *
      * @param feet área de los pies
-     * @return true si esta en el piso y no choca con un obstaculo
+     * @return true si está en el piso y no choca con un obstáculo
      */
     public boolean canMoveTo(Rectangle feet) {
         return isOnFloor(feet) && !collisionMap.intersectsObstacle(feet);
@@ -236,7 +236,7 @@ public abstract class Zone {
      * Revisa si los pies están dentro del piso
      *
      * @param feet área de los pies
-     * @return true si estan dentro del piso
+     * @return true si están dentro del piso
      */
     protected boolean isOnFloor(Rectangle feet) {
         return floorArea.contains(feet.getCenterX(), feet.getMaxY());
@@ -245,7 +245,7 @@ public abstract class Zone {
     /**
      * Dibuja la zona y luego al jugador. Las zonas con decoraciones lo sobrescriben para dibujarlo en profundidad
      *
-     * @param graphics  conexto grafico de swing
+     * @param graphics  contexto gráfico de swing
      * @param agent     jugador
      * @param drawAgent acción que dibuja el jugador
      */
@@ -255,7 +255,7 @@ public abstract class Zone {
     }
 
     /**
-     * Recoge un objeto con F, cada zona decide que se recoge
+     * Recoge un objeto con F, cada zona decide qué se recoge
      *
      * @param agent jugador
      */
@@ -263,7 +263,7 @@ public abstract class Zone {
     }
 
     /**
-     * Suelta un objeto con Q, cada zona decide que pasa
+     * Suelta un objeto con Q, cada zona decide qué pasa
      *
      * @param agent jugador
      */
@@ -271,7 +271,7 @@ public abstract class Zone {
     }
 
     /**
-     * Hace una accion con E, cada zona decide que pasa
+     * Hace una acción con E, cada zona decide qué pasa
      *
      * @param agent jugador
      */
@@ -279,11 +279,11 @@ public abstract class Zone {
     }
 
     /**
-     * Revisa si el jugador esta cerca de un area
+     * Revisa si el jugador está cerca de un área
      *
      * @param agent jugador
-     * @param area  areá que se revisa
-     * @return true si esta a 20 pixeles o menos
+     * @param area  área que se revisa
+     * @return true si está a 20 píxeles o menos
      */
     protected boolean isNear(Agent agent, Rectangle area) {
         Rectangle playerArea = new Rectangle(

@@ -16,7 +16,7 @@ public class KeyboardController extends KeyAdapter {
     private boolean left;
     private boolean right;
     /**
-     * Indica si se presiono N para pasar de nivel
+     * Indica si se presionó N para pasar de nivel
      */
     private boolean nextLevel;
     /**
@@ -24,15 +24,15 @@ public class KeyboardController extends KeyAdapter {
      */
     private boolean nextLevelHeld;
     /**
-     * Indica si E esta presionada
+     * Indica si E está presionada
      */
     private boolean action;
     /**
-     * Indica si presiono F para recoger
+     * Indica si presionó F para recoger
      */
     private boolean pickUp;
     /**
-     * Indica si presiono Q para soltar
+     * Indica si presionó Q para soltar
      */
     private boolean drop;
     /**
@@ -44,7 +44,7 @@ public class KeyboardController extends KeyAdapter {
      */
     private boolean dropHeld;
     /**
-     * Indica si presiono espacio para atacar
+     * Indica si presionó espacio para atacar
      */
     private boolean attack;
     /**
@@ -52,12 +52,12 @@ public class KeyboardController extends KeyAdapter {
      */
     private boolean attackHeld;
     /**
-     * Indica si se presiono ESC para pausar
+     * Indica si se presionó ESC para pausar
      */
     private boolean pause;
 
     /**
-     * Guarda la tecla que el jugador presiono
+     * Guarda la tecla que el jugador presionó
      *
      * @param e evento de la tecla presionada
      */
@@ -97,7 +97,7 @@ public class KeyboardController extends KeyAdapter {
     }
 
     /**
-     * Marca como suelta la tecla que el jugador dejo de presionar
+     * Marca como suelta la tecla que el jugador dejó de presionar
      *
      * @param e evento de la tecla soltada
      */
@@ -132,28 +132,28 @@ public class KeyboardController extends KeyAdapter {
     }
 
     /**
-     * @return true mientras W o la flecha de arriba esten presionadas
+     * @return true mientras W o la flecha de arriba estén presionadas
      */
     public boolean isUp() {
         return up;
     }
 
     /**
-     * @return true mientras S o la flecha de abajo esten presionadas
+     * @return true mientras S o la flecha de abajo estén presionadas
      */
     public boolean isDown() {
         return down;
     }
 
     /**
-     * @return true mientras A o la flecha de izquierda esten presionadas
+     * @return true mientras A o la flecha de izquierda estén presionadas
      */
     public boolean isLeft() {
         return left;
     }
 
     /**
-     * @return true mietras D o la flecha derecha esten presionadas
+     * @return true mientras D o la flecha derecha estén presionadas
      */
     public boolean isRight() {
         return right;
@@ -161,9 +161,9 @@ public class KeyboardController extends KeyAdapter {
 
 
     /**
-     * Indica si se presiono N para pasar de nivel
+     * Indica si se presionó N para pasar de nivel
      *
-     * @return true el fotograma donde se presion
+     * @return true el fotograma donde se presionó
      */
     public boolean consumeNextLevel() {
         boolean pressed = nextLevel;
@@ -179,9 +179,9 @@ public class KeyboardController extends KeyAdapter {
     }
 
     /**
-     * Indica si se presiono F para recoger
+     * Indica si se presionó F para recoger
      *
-     * @return true en el fotograma donde se presiono
+     * @return true en el fotograma donde se presionó
      */
     public boolean consumePickUp() {
         boolean pressed = pickUp;
@@ -191,9 +191,9 @@ public class KeyboardController extends KeyAdapter {
 
 
     /**
-     * Indica si se presiono Q para soltar
+     * Indica si se presionó Q para soltar
      *
-     * @return true en el fotograma donde se presiono
+     * @return true en el fotograma donde se presionó
      */
     public boolean consumeDrop() {
         boolean pressed = drop;
@@ -202,9 +202,9 @@ public class KeyboardController extends KeyAdapter {
     }
 
     /**
-     * Indica si se presiono la tecla de espacio para acatar
+     * Indica si se presionó la tecla de espacio para atacar
      *
-     * @return true en el fotograma donde se presiono
+     * @return true en el fotograma donde se presionó
      */
     public boolean consumeAttack() {
         boolean pressed = attack;
@@ -213,7 +213,7 @@ public class KeyboardController extends KeyAdapter {
     }
 
     /**
-     * Indica si se presiono ESC para pausar
+     * Indica si se presionó ESC para pausar
      *
      * @return true en el fotograma donde se presionó
      */

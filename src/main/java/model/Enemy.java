@@ -9,12 +9,12 @@ public abstract class Enemy extends Entity {
     protected boolean alive;
 
     /**
-     * Crea un enemigo en una posicion del mapa
+     * Crea un enemigo en una posición del mapa
      *
-     * @param x      coodenada horzontal en pixeles
-     * @param y      coordenada vertical en pixeles
-     * @param width  ancho en pixeles
-     * @param height alto en pixeles
+     * @param x      coordenada horizontal en píxeles
+     * @param y      coordenada vertical en píxeles
+     * @param width  ancho en píxeles
+     * @param height alto en píxeles
      * @param speed  velocidad
      */
     public Enemy(double x, double y, int width, int height, double speed) {
@@ -23,7 +23,7 @@ public abstract class Enemy extends Entity {
     }
 
     /**
-     * Mueve el enemigo segun la posicion del jugador
+     * Mueve el enemigo según la posición del jugador
      *
      * @param agent Jugador
      * @param zone  Zona donde se mueve el enemigo
@@ -34,7 +34,7 @@ public abstract class Enemy extends Entity {
     /**
      * Dibuja al enemigo
      *
-     * @param graphics Contexto grafco de Swing
+     * @param graphics Contexto gráfico de Swing
      */
     public abstract void draw(Graphics graphics);
 
@@ -59,7 +59,7 @@ public abstract class Enemy extends Entity {
     public abstract void bite(Agent agent);
 
     /**
-     * Comprueba si el enemigo esta tocando al jugador
+     * Comprueba si el enemigo está tocando al jugador
      *
      * @param agent Jugador
      * @return true si se tocan
@@ -69,9 +69,9 @@ public abstract class Enemy extends Entity {
     }
 
     /**
-     * Obtiene el area donde se dibuja el enemigo
+     * Obtiene el área donde se dibuja el enemigo
      *
-     * @return Rectangulo del dibujo
+     * @return Rectángulo del dibujo
      */
     public Rectangle getSpriteBounds() {
         return new Rectangle(getX(), getY(), width, height);
@@ -80,7 +80,7 @@ public abstract class Enemy extends Entity {
     /**
      * Indica si el enemigo sigue vivo
      *
-     * @return true si esta vivo
+     * @return true si está vivo
      */
     public boolean isAlive() {
         return alive;

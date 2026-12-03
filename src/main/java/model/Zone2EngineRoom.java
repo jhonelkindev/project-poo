@@ -6,16 +6,16 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Zona 2, sala de máquinas, el jugador debe limpiar laz piezas radioactivas en la mesa e instalarlas en el
+ * Zona 2, sala de máquinas, el jugador debe limpiar las piezas radioactivas en la mesa e instalarlas en el
  * generador mientras esquiva las ratas
  */
 public class Zone2EngineRoom extends Zone {
     /**
-     * Carpeta de las imagenes animadas del nivel
+     * Carpeta de las imágenes animadas del nivel
      */
     private static final String SPRITES = "/Sprites/Nivel-2/";
     /**
-     * Carpeta de las imagenes fijas del nivel
+     * Carpeta de las imágenes fijas del nivel
      */
     private static final String FRAMES = "/frames/Nivel-2/";
 
@@ -29,7 +29,7 @@ public class Zone2EngineRoom extends Zone {
     private Rectangle cleaningTable = new Rectangle(780, 335, 130, 110);
 
     /**
-     * Tableros electricos dibujados en las paredes
+     * Tableros eléctricos dibujados en las paredes
      */
     private Rectangle[] electricalPanels = {
             new Rectangle(355, 170, 96, 96),
@@ -46,7 +46,7 @@ public class Zone2EngineRoom extends Zone {
     };
 
     /**
-     * Imagenes del fondo y la decoracion
+     * Imágenes del fondo y la decoración
      */
     private Image backgroundImg;
     private Image ventImg;
@@ -54,30 +54,30 @@ public class Zone2EngineRoom extends Zone {
     private Image ductsImg;
 
     /**
-     * Imagenes del generador según su estado
+     * Imágenes del generador según su estado
      */
     private Image generatorDamagedImg;
     private Image generatorAssemblyImg;
     private Image generatorOnImg;
 
     /**
-     * Imagenes de la pieza de limpieza
+     * Imágenes de la pieza de limpieza
      */
     private Image cleaningTableIdleImg;
     private Image cleaningTableCleaningImg;
 
     /**
-     * Imagenes de los tableros electricos
+     * Imágenes de los tableros eléctricos
      */
     private Image panelUncalibratedImg;
     private Image panelCalibratedImg;
 
     /**
-     * Decoracion del generador, cambia de imagen al instalar piezas
+     * Decoración del generador, cambia de imagen al instalar piezas
      */
     private Decoration generator;
     /**
-     * Decoracion de la mesa, cambia de imagen al limpiar
+     * Decoración de la mesa, cambia de imagen al limpiar
      */
     private Decoration table;
 
@@ -97,7 +97,7 @@ public class Zone2EngineRoom extends Zone {
     private int installedCables;
 
     /**
-     * Momento en que se empezo a mantener E, 0 si no se está manteniendo
+     * Momento en que se empezó a mantener E, 0 si no se está manteniendo
      */
     private long holdStart;
     /**
@@ -109,7 +109,7 @@ public class Zone2EngineRoom extends Zone {
      */
     private boolean holding;
     /**
-     * Indica si se esta limpiando una pieza en este fotograma
+     * Indica si se está limpiando una pieza en este fotograma
      */
     private boolean cleaning;
     /**
@@ -155,7 +155,7 @@ public class Zone2EngineRoom extends Zone {
 
 
     /**
-     * Escoge al azar dos lugarres distintos, en uno queda la pastilla de yodo y en el otro el traje de plomo
+     * Escoge al azar dos lugares distintos, en uno queda la pastilla de yodo y en el otro el traje de plomo
      */
     private void placeSupplies() {
         List<Point> spots = new ArrayList<>(List.of(
@@ -240,7 +240,7 @@ public class Zone2EngineRoom extends Zone {
      * Cuenta el tiempo que se ha mantenido E
      *
      * @param millis milisegundos que hay que mantener la E presionada
-     * @return true cuando ya se cumplio el tiempo
+     * @return true cuando ya se cumplió el tiempo
      */
     private boolean holdE(int millis) {
         holding = true;
@@ -256,7 +256,7 @@ public class Zone2EngineRoom extends Zone {
     /**
      * Instala la pieza en el generador y cambia su imagen
      *
-     * @param agent jugador que entrga la pieza
+     * @param agent jugador que entrega la pieza
      */
     private void deliverPart(Agent agent) {
         Part part = agent.dropPart();
@@ -275,7 +275,7 @@ public class Zone2EngineRoom extends Zone {
     }
 
     /**
-     * Calcula cuanto se ha llenado la barra de progreso
+     * Calcula cuánto se ha llenado la barra de progreso
      *
      * @return valor entre 0 o 1
      */
@@ -296,8 +296,8 @@ public class Zone2EngineRoom extends Zone {
     /**
      * Dibuja la barra de progreso encima de una máquina
      *
-     * @param graphics contexto grafio de Swing
-     * @param area     área de la maquina
+     * @param graphics contexto gráfico de Swing
+     * @param area     área de la máquina
      */
     private void drawProgressBar(Graphics graphics, Rectangle area) {
         int barX = area.x + area.width / 2 - 50;
@@ -313,7 +313,7 @@ public class Zone2EngineRoom extends Zone {
     /**
      * Dibuja las piezas que siguen en el piso
      *
-     * @param graphics contexto grafio de Swing
+     * @param graphics contexto gráfico de Swing
      */
     private void drawParts(Graphics graphics) {
         for (Part part : parts) {
@@ -326,7 +326,7 @@ public class Zone2EngineRoom extends Zone {
     /**
      * Dibuja las ayudas que no se han recogido
      *
-     * @param graphics contexto grafio de Swing
+     * @param graphics contexto gráfico de Swing
      */
     private void drawSupplies(Graphics graphics) {
         for (BoilerRoomSupply supply : supplies) {
@@ -339,7 +339,7 @@ public class Zone2EngineRoom extends Zone {
     /**
      * Dibuja el nombre de las máquinas y una pista cuando el jugador está cerca
      *
-     * @param graphics contexto grafio de Swing
+     * @param graphics contexto gráfico de Swing
      * @param agent    jugador
      */
     private void drawMachineLabels(Graphics graphics, Agent agent) {
@@ -385,10 +385,10 @@ public class Zone2EngineRoom extends Zone {
     /**
      * Dibuja un título y una pista centrada encima de un área
      *
-     * @param graphics contexto grafico de Swing
+     * @param graphics contexto gráfico de Swing
      * @param title    nombre de la máquina
      * @param hint     pista en amarillo
-     * @param area     área de la maquina
+     * @param area     área de la máquina
      */
     private void drawLabel(Graphics graphics, String title, String hint, Rectangle area) {
         graphics.setFont(new Font("Arial", Font.BOLD, 13));
@@ -406,7 +406,7 @@ public class Zone2EngineRoom extends Zone {
     }
 
     /**
-     * Carga todas las imagenes del nivel
+     * Carga todas las imágenes del nivel
      */
     private void loadImages() {
         backgroundImg = loadImage("/mapas_niveles/nivel2_fondo.png");
@@ -493,9 +493,9 @@ public class Zone2EngineRoom extends Zone {
     }
 
     /**
-     * Dibuja las ratas muertas debajo de todo lo demas
+     * Dibuja las ratas muertas debajo de todo lo demás
      *
-     * @param graphics contexto grafico de swing
+     * @param graphics contexto gráfico de swing
      */
     private void drawDeadRats(Graphics graphics) {
         for (Enemy rat : enemies) {
@@ -523,7 +523,7 @@ public class Zone2EngineRoom extends Zone {
     /**
      * Cambia la imagen de la mesa según si está limpiando
      *
-     * @param cleaning true si se esta limpiando una pieza
+     * @param cleaning true si se está limpiando una pieza
      */
     public void setTableCleaning(boolean cleaning) {
         if (cleaning) {
@@ -534,9 +534,9 @@ public class Zone2EngineRoom extends Zone {
     }
 
     /**
-     * Marca un tablero electrico como calibrado
+     * Marca un tablero eléctrico como calibrado
      *
-     * @param index posicion del tablero
+     * @param index posición del tablero
      */
     public void calibratePanel(int index) {
         calibratedPanels[index] = true;
@@ -546,7 +546,7 @@ public class Zone2EngineRoom extends Zone {
      * En esta zona los pies completos deben estar dentro del piso
      *
      * @param feet área de los pies
-     * @return true si estan dentro del piso
+     * @return true si están dentro del piso
      */
     @Override
     protected boolean isOnFloor(Rectangle feet) {
@@ -554,7 +554,7 @@ public class Zone2EngineRoom extends Zone {
     }
 
     /**
-     * Reinicia la barra si se solto E y actualiza la mesa
+     * Reinicia la barra si se soltó E y actualiza la mesa
      *
      * @param agent jugador
      */
@@ -572,7 +572,7 @@ public class Zone2EngineRoom extends Zone {
     /**
      * Dibuja la sala sin ordenar al jugador con las máquinas
      *
-     * @param graphics contexto grafico de swing
+     * @param graphics contexto gráfico de swing
      * @param agent    jugador
      */
     @Override
@@ -594,7 +594,7 @@ public class Zone2EngineRoom extends Zone {
     /**
      * Dibuja la sala con el jugador y las ratas en orden de profundidad
      *
-     * @param graphics  conexto grafico de swing
+     * @param graphics  contexto gráfico de swing
      * @param agent     jugador
      * @param drawAgent acción que dibuja el jugador
      */
@@ -611,7 +611,7 @@ public class Zone2EngineRoom extends Zone {
     /**
      * Dibuja el fondo, los ventiladores y los tableros de las paredes
      *
-     * @param graphics conexto grafico de swing
+     * @param graphics contexto gráfico de swing
      */
     private void drawBackgroundAndWalls(Graphics graphics) {
         graphics.drawImage(backgroundImg, 0, 0, 1280, 720, null);
@@ -634,7 +634,7 @@ public class Zone2EngineRoom extends Zone {
     /**
      * Dibuja una imagen en la pared. En la pared izquierda se voltea para que mire hacia el lado correcto
      *
-     * @param graphics contexto grafico de swing
+     * @param graphics contexto gráfico de swing
      * @param image    imagen que se dibuja
      * @param area     lugar en la pared
      * @param mirrored true si se dibuja volteado

@@ -14,21 +14,21 @@ public class Decoration {
     private Polygon base;
 
     /**
-     * Construye una decoracion que solo se dibuja.
+     * Construye una decoración que solo se dibuja.
      *
-     * @param image Imagen de la decoracion.
-     * @param bounds Posicion y dimensiones del dibujo.
+     * @param image Imagen de la decoración.
+     * @param bounds Posición y dimensiones del dibujo.
      */
     public Decoration(Image image, Rectangle bounds) {
         this(image, bounds, null);
     }
 
     /**
-     * Construye una decoracion con una base medida desde la esquina del dibujo.
+     * Construye una decoración con una base medida desde la esquina del dibujo.
      *
-     * @param image Imagen de la decoracion.
-     * @param bounds Posicion y dimensiones del dibujo.
-     * @param localBase Base en pixeles al tamano del dibujo, o null si es visual.
+     * @param image Imagen de la decoración.
+     * @param bounds Posición y dimensiones del dibujo.
+     * @param localBase Base en píxeles al tamaño del dibujo, o null si es visual.
      */
     public Decoration(Image image, Rectangle bounds, Polygon localBase) {
         this.image = image;
@@ -46,16 +46,16 @@ public class Decoration {
     /**
      * Obtiene la base en coordenadas del mapa.
      *
-     * @return Poligono de colision, o null si la decoracion es solo visual.
+     * @return Poligono de colisión, o null si la decoración es solo visual.
      */
     Polygon getBase() {
         return base;
     }
 
     /**
-     * Obtiene la coordenada del extremo de la base mas cercano a la camara.
+     * Obtiene la coordenada del extremo de la base más cercano a la cámara.
      *
-     * @return Posicion vertical usada para ordenar las piezas del escenario.
+     * @return Posición vertical usada para ordenar las piezas del escenario.
      */
     int getDepth() {
         if (base == null) {
@@ -67,10 +67,10 @@ public class Decoration {
     }
 
     /**
-     * Comprueba si esta pieza debe tapar al jugador al pasar por detras.
+     * Comprueba si esta pieza debe tapar al jugador al pasar por detrás.
      *
-     * @param sprite Rectangulo que ocupa el dibujo del jugador.
-     * @param feet Rectangulo de los pies del jugador.
+     * @param sprite Rectángulo que ocupa el dibujo del jugador.
+     * @param feet Rectángulo de los pies del jugador.
      * @return true si la base queda delante de los pies a esa altura del mapa.
      */
     boolean isInFrontOf(Rectangle sprite, Rectangle feet) {
@@ -91,23 +91,23 @@ public class Decoration {
         footX = Math.max(footX, baseBounds.x);
         footX = Math.min(footX, baseBounds.getMaxX() - 1);
 
-        // Si la linea desde los pies hacia el frente cruza la base, la pieza lo tapa.
+        // Si la línea desde los pies hacia el frente cruza la base, la pieza lo tapa.
         return base.intersects(footX, footY, 1, frontY - footY);
     }
 
     /**
      * Cambia la imagen de la pieza cuando cambia de estado.
      *
-     * @param image Nueva imagen de la decoracion.
+     * @param image Nueva imagen de la decoración.
      */
     public void setImage(Image image) {
         this.image = image;
     }
 
     /**
-     * Dibuja la imagen de la pieza en su posicion dentro del mapa.
+     * Dibuja la imagen de la pieza en su posición dentro del mapa.
      *
-     * @param graphics Contexto grafico de Swing.
+     * @param graphics Contexto gráfico de Swing.
      */
     public void draw(Graphics graphics) {
         graphics.drawImage(image, bounds.x, bounds.y, bounds.width, bounds.height, null);

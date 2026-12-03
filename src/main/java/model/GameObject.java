@@ -4,7 +4,7 @@ import java.awt.*;
 
 /**
  * Clase abstracta que representa un objeto interactivo dentro del juego
- * Define la posicion, área de colision y estado de recoleccion
+ * Define la posición, área de colisión y estado de recolección
  */
 public abstract class GameObject {
     protected int x;
@@ -14,12 +14,12 @@ public abstract class GameObject {
     protected boolean collected;
 
     /**
-     * Construye un objeto del juego con una posicion y tamaño determinados
+     * Construye un objeto del juego con una posición y tamaño determinados
      *
-     * @param x      Coordenada horizontal en pixeles
-     * @param y      Coordenada vertical en pixeles
+     * @param x      Coordenada horizontal en píxeles
+     * @param y      Coordenada vertical en píxeles
      * @param widht  Ancho del objeto en píxeles
-     * @param height Alto del objeto en pixeles
+     * @param height Alto del objeto en píxeles
      */
     public GameObject(int x, int y, int widht, int height, boolean collected) {
         this.x = x;
@@ -30,9 +30,9 @@ public abstract class GameObject {
     }
 
     /**
-     * Obtiene el rectangulo de colision del objeto para detectar contacto con el jugador
+     * Obtiene el rectángulo de colisión del objeto para detectar contacto con el jugador
      *
-     * @return Rectangulo con la posicion y dimensiones actuales del proyecto
+     * @return Rectángulo con la posición y dimensiones actuales del proyecto
      */
     public Rectangle getBounds() {
         return new Rectangle(x, y, widht, height);
@@ -41,13 +41,13 @@ public abstract class GameObject {
     /**
      * Aplica el efecto sobre el agente cuando recoge el objeto
      *
-     * @param agent jugador que interactua con el objeto
+     * @param agent jugador que interactúa con el objeto
      */
     public abstract void applyEffect(Agent agent);
 
 
     /**
-     * Dibuja la representacion visual del objeto en el lienzo del juego
+     * Dibuja la representación visual del objeto en el lienzo del juego
      *
      * @param graphics Contexto gráfico de Swing utilizado para dibujar
      */
@@ -56,7 +56,7 @@ public abstract class GameObject {
     /**
      * Obtiene la coordenada X del objeto
      *
-     * @return Posicion horizontal en pixeles
+     * @return Posición horizontal en píxeles
      */
     public int getX() {
         return x;
@@ -65,7 +65,7 @@ public abstract class GameObject {
     /**
      * Obtiene la coordenada Y del objeto
      *
-     * @return Posicion vertical en pixeles
+     * @return Posición vertical en píxeles
      */
     public int getY() {
         return y;
@@ -74,7 +74,7 @@ public abstract class GameObject {
     /**
      * Obtiene el ancho del objeto
      *
-     * @return ancho en pixeles
+     * @return ancho en píxeles
      */
     public int getWidht() {
         return widht;
@@ -83,7 +83,7 @@ public abstract class GameObject {
     /**
      * Obtiene el alto del objeto
      *
-     * @return alto en pixeles
+     * @return alto en píxeles
      */
     public int getHeight() {
         return height;
@@ -99,9 +99,9 @@ public abstract class GameObject {
     }
 
     /**
-     * Actualiza el estado de recoleccion del objeto;
+     * Actualiza el estado de recolección del objeto;
      *
-     * @param collected Nuevo estado de recoleccion
+     * @param collected Nuevo estado de recolección
      */
     public void setCollected(boolean collected) {
         this.collected = collected;

@@ -1,5 +1,6 @@
 package view;
 
+import controller.AudioController;
 import controller.GameLoopThread;
 import controller.KeyboardController;
 import controller.MenuController;
@@ -23,7 +24,7 @@ import java.io.IOException;
 import java.util.List;
 
 /**
- * Conecta el menu, la partida, las cinematicas y el historial.
+ * Conecta el menú, la partida, las cinemáticas y el historial.
  */
 public class MainFrame extends JFrame {
 
@@ -61,7 +62,7 @@ public class MainFrame extends JFrame {
     private final MenuController menu = new MenuController(this);
 
     /**
-     * Prepara las pantallas y los botones del menu.
+     * Prepara las pantallas y los botones del menú.
      */
     public MainFrame() {
         setTitle("Accidente Nuclear");
@@ -94,7 +95,7 @@ public class MainFrame extends JFrame {
         pausePanel.getContinueButton().addActionListener(e -> resumeGame());
         pausePanel.getInstructionsButton().addActionListener(e -> openInstructions(PAUSE));
         pausePanel.getExitButton().addActionListener(e -> confirmExitGame());
-        // WelcomePanel ya configura su boton Salir.
+        // WelcomePanel ya configura su botón Salir.
         setContentPane(cards);
         pack();
         setLocationRelativeTo(null);
@@ -135,7 +136,7 @@ public class MainFrame extends JFrame {
 
     /**
      * @param scenes   escenas que se van a mostrar
-     * @param onFinish accion al terminar la cinematica
+     * @param onFinish acción al terminar la cinemática
      */
     public void startStory(StoryScene[] scenes, Runnable onFinish) {
         if (story != null) {
@@ -152,7 +153,7 @@ public class MainFrame extends JFrame {
     }
 
     /**
-     * Muestra la derrota y despues abre el ranking.
+     * Muestra la derrota y después abre el ranking.
      */
     public void showGameOver() {
         startStory(StoryData.getGameOver(), () -> showScreen(RANKING));
@@ -255,14 +256,14 @@ public class MainFrame extends JFrame {
 
     /**
      *
-     * @return controllador de audio
+     * @return controlador de audio
      */
     public AudioController getAudio() {
         return audio;
     }
 
     /**
-     * Abre la pantalla de instrucciones y recuerda a que pantalla volver
+     * Abre la pantalla de instrucciones y recuerda a qué pantalla volver
      *
      * @param returnScreen
      */
@@ -281,6 +282,10 @@ public class MainFrame extends JFrame {
         gameLoop.resumeGame();
     }
 
+    /**
+     * Pregunta si quiere salir de la partida sin guardar y,
+     * si dice que sí, vuelve al menú principal
+     */
     private void confirmExitGame() {
         int choice = JOptionPane.showConfirmDialog(this,
                 "Si sales ahora no se guarda tu proceso. \n /¿Estas seguro de que quieres salir? ",
@@ -335,7 +340,7 @@ public class MainFrame extends JFrame {
     }
 
     /**
-     * Vuelve a la pausa si hay una partida, sino al menu principal
+     * Vuelve a la pausa si hay una partida, si no al menú principal
      */
     public void goBack() {
         if (gameLoop != null) {

@@ -10,13 +10,26 @@ import java.awt.*;
 public class BoilerRoomSupply extends GameObject {
     /** Ayudas disponibles en los pasillos de las calderas. */
     public enum Type {
+        /**
+         * Pastilla de yodo, devuelve una vida
+         */
         IODINE("item_pastilla_yodo.png", 24, 24),
+        /**
+         * Traje de plomo, protege por unos segundos
+         */
         LEAD_SUIT("item_traje_plomo.png", 32, 40);
 
         private String sprite;
         private int width;
         private int height;
 
+        /**
+         * Guarda la imagen y el tamaño de cada ayuda
+         *
+         * @param sprite nombre de la imagen
+         * @param width  ancho de la imagen
+         * @param height alto de la imagen
+         */
         Type(String sprite, int width, int height) {
             this.sprite = sprite;
             this.width = width;

@@ -36,9 +36,9 @@ public class ScoreManager {
     }
 
     /**
-     * Lee las partidas en orden de registro. Omite las filas danadas.
+     * Lee las partidas en orden de registro. Omite las filas dañadas.
      *
-     * @return lista de partidas, vacia si todavia no hay archivo
+     * @return lista de partidas, vacía si todavía no hay archivo
      * @throws IOException si no se puede leer el historial
      */
     public List<GameResult> loadHistory() throws IOException {
@@ -69,7 +69,7 @@ public class ScoreManager {
 
                 history.add(new GameResult(fields[3], level, seconds, completed));
             } catch (IllegalArgumentException e) {
-                // Una fila danada no afecta a las siguientes.
+                // Una fila dañada no afecta a las siguientes.
             }
         }
 
@@ -77,7 +77,7 @@ public class ScoreManager {
     }
 
     /**
-     * Selecciona las victorias mas rapidas.
+     * Selecciona las victorias más rápidas.
      * Los empates conservan el orden de registro.
      *
      * @param history todas las partidas

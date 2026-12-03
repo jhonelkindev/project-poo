@@ -9,7 +9,7 @@ import java.awt.*;
 import java.net.URL;
 import java.util.List;
 
-/** Muestra las tres victorias mas rapidas y el historial de todos los intentos. */
+/** Muestra las tres victorias más rápidas y el historial de todos los intentos. */
 public class Ranking {
 
     private JPanel mainPanel;
@@ -24,7 +24,7 @@ public class Ranking {
     private DefaultTableModel topModel;
     private DefaultTableModel historyModel;
 
-    /** Prepara las tablas y el boton Volver del formulario. */
+    /** Prepara las tablas y el botón Volver del formulario. */
     public Ranking() {
         mainPanel.setPreferredSize(new Dimension(1280, 720));
 
@@ -78,7 +78,7 @@ public class Ranking {
                 (int) (width * scaleX), (int) (height * scaleY));
     }
 
-    /** Configura el texto y la letra de un titulo. */
+    /** Configura el texto y la letra de un título. */
     private void configureTitle(JLabel label, String text, int size) {
         label.setText(text);
         label.setFont(new Font("Monospaced", Font.BOLD, size));
@@ -162,7 +162,7 @@ public class Ranking {
         return model;
     }
 
-    /** Configura la imagen y el aspecto del boton Volver. */
+    /** Configura la imagen y el aspecto del botón Volver. */
     private void configureButton() {
         URL url = getClass().getResource(
                 "/menus/instrucciones_botones/btn_volver_hover.png");
@@ -224,7 +224,7 @@ public class Ranking {
         return mainPanel;
     }
 
-    /** @return boton para volver al menu */
+    /** @return botón para volver al menú */
     public JButton getBackButton() {
         return backButton;
     }
