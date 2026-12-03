@@ -10,6 +10,8 @@ import java.net.URL;
 public class AudioController {
     private static final String SOUNDS = "/sounds/";
     private Clip music;
+    private Clip typing;
+    private String currentMusic;
 
 
     /**
@@ -20,6 +22,7 @@ public class AudioController {
             music.stop();
             music.close();
             music = null;
+            currentMusic = null;
         }
 
     }
@@ -83,10 +86,44 @@ public class AudioController {
      * @param fileName nombre del archivo .wav
      */
     public void playMusic(String fileName) {
+        if (fileName.equals(currentMusic)) {
+            return;
+        }
         stopMusic();
         music = loadClip(fileName);
+        currentMusic = fileName;
         if (music != null) {
+            lowerVolume(music, -8f);
             music.loop(Clip.LOOP_CONTINUOUSLY);
+        }
+    }
+
+    /**
+     * Reproduce el tecleo reutilizando un solo clip,
+     * asi los clics no se sobreponen
+     */
+    public void playTyping() {
+        if (typing == null) {
+            typing = loadClip("tecla.wav");
+        }
+        if (typing != null) {
+            typing.stop();
+            typing.setFramePosition(0);
+            typing.start();
+        }
+    }
+
+    /**
+     * Baja el volumen de un clip para que la musica
+     * no tape los efectos
+     *
+     * @param clip     sonido al que se le baja el volumen
+     * @param decibels cuanto se baja, en negativo
+     */
+    private void lowerVolume(Clip clip, float decibels) {
+        if (clip.isControlSupported(FloatControl.Type.MASTER_GAIN)) {
+            FloatControl gain = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
+            gain.setValue(decibels);
         }
     }
 }

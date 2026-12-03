@@ -30,6 +30,7 @@ public class GameLoopThread extends Thread {
     private EnemyThread enemyThread;
     private int currentLevel = 1;
     private int previousLevelSeconds;
+    private int lastLives;
 
     /**
      * Prepara el hilo de una nueva partida.
@@ -58,7 +59,7 @@ public class GameLoopThread extends Thread {
             startEnemies(gamePanel.getCurrentZone());
             timer.start();
             gamepad.start();
-
+            lastLives = agent.getLives();
             while (!isInterrupted()) {
                 if (keyboard.consumePause() || gamepad.isPause()) {
                     pauseGame();
@@ -71,7 +72,10 @@ public class GameLoopThread extends Thread {
                     }
 
                     update(zone);
-
+                    if (agent.getLives() < lastLives) {
+                        mainFrame.getAudio().playEffect("golpe.wav");
+                    }
+                    lastLives = agent.getLives();
                     boolean nextLevelPressed =
                             keyboard.consumeNextLevel() || gamepad.isNextLevel();
 
@@ -165,6 +169,13 @@ public class GameLoopThread extends Thread {
         agent.update();
         zone.update(agent);
     }
+    // TODO sonido: cuando exista golpe.wav, agregar el atributo
+    // private int lastLives; (con lastLives = agent.getLives(); antes del while)
+    // y descomentar:
+    // if (agent.getLives() < lastLives) {
+    //     mainFrame.getAudio().playEffect("golpe.wav");
+    // }
+    // lastLives = agent.getLives();
 
     /**
      * Guarda el tiempo jugado y prepara la siguiente zona.

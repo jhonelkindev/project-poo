@@ -49,6 +49,7 @@ public class MainFrame extends JFrame {
     private final StoryPanel storyPanel = new StoryPanel();
     private final Ranking ranking = new Ranking();
     private final ScoreManager scoreManager = new ScoreManager();
+    private final AudioController audio = new AudioController();
     private final PausePanel pausePanel = new PausePanel();
     private String instructionsReturn = WELCOME;
     private GamePanel gamePanel;
@@ -116,6 +117,9 @@ public class MainFrame extends JFrame {
             }
         }
 
+        if (WELCOME.equals(name) || RANKING.equals(name)) {
+            audio.playMusic("inicio.wav");
+        }
         cardLayout.show(cards, name);
         cards.transferFocus();
     }
@@ -138,7 +142,7 @@ public class MainFrame extends JFrame {
             storyPanel.removeKeyListener(story);
         }
 
-        story = new StoryController(storyPanel, scenes);
+        story = new StoryController(storyPanel, scenes, audio);
         story.setOnFinish(onFinish);
         storyPanel.addKeyListener(story);
 
@@ -187,7 +191,10 @@ public class MainFrame extends JFrame {
 
         KeyboardController keyboard = new KeyboardController();
         gamePanel = new GamePanel(agent, new Zone1BoilerRoom());
+
+        audio.playMusic("juego.wav");
         gamePanel.addKeyListener(keyboard);
+
 
         gameContainer.removeAll();
         gameContainer.add(gamePanel, BorderLayout.CENTER);
@@ -195,6 +202,7 @@ public class MainFrame extends JFrame {
 
         showScreen(GAME);
         gamePanel.requestFocusInWindow();
+
 
         gameLoop = new GameLoopThread(agent, keyboard, gamePanel, this);
         gameLoop.start();
@@ -207,6 +215,7 @@ public class MainFrame extends JFrame {
      */
     public void finishGame(GameResult result) {
         gameLoop = null;
+        audio.stopMusic();
         menu.start();
 
         while (true) {
@@ -229,6 +238,7 @@ public class MainFrame extends JFrame {
             menu.stop();
             dispose();
         } else if (result.isCompleted()) {
+            audio.playMusic("final.wav");
             startStory(StoryData.getEnding(playerName), () -> showScreen(RANKING));
         } else {
             showGameOver();
@@ -241,6 +251,14 @@ public class MainFrame extends JFrame {
     public void showPause() {
         showScreen(PAUSE);
         menu.start();
+    }
+
+    /**
+     *
+     * @return controllador de audio
+     */
+    public AudioController getAudio() {
+        return audio;
     }
 
     /**
