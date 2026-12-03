@@ -65,7 +65,7 @@ public class MainFrame extends JFrame {
      * Prepara las pantallas y los botones del menú.
      */
     public MainFrame() {
-        setTitle("Accidente Nuclear");
+        setTitle("СИТО");
         setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         setResizable(false);
 

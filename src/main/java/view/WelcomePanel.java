@@ -84,7 +84,7 @@ public class WelcomePanel {
     private void configureLabels() {
 
         // Título principal
-        JLnombreTitulo.setText("PROJECT REACTOR");
+        JLnombreTitulo.setText("СИТО");
 
         JLnombreTitulo.setFont(
                 new Font("Monospaced", Font.BOLD, 40)
@@ -256,7 +256,7 @@ public class WelcomePanel {
 
         SwingUtilities.invokeLater(() -> {
 
-            JFrame window = new JFrame("PROJECT REACTOR");
+            JFrame window = new JFrame("СИТО");
 
             WelcomePanel welcome = new WelcomePanel();
 

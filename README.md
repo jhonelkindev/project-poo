@@ -1,4 +1,4 @@
-# Project Reactor
+# СИТО
 
 Juego en 2D con vista isométrica, hecho en Java con Swing para la materia de
 Programación Orientada a Objetos (Universidad Autónoma de Manizales).

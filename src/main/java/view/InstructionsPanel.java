@@ -6,7 +6,7 @@ import java.awt.image.BufferedImage;
 import java.net.URL;
 
 /**
- * Vista de instrucciones del juego PROJECT REACTOR.
+ * Vista de instrucciones del juego СИТО.
  * Muestra las reglas de cada sección utilizando un formulario Swing.
  */
 public class InstructionsPanel {
@@ -292,7 +292,7 @@ public class InstructionsPanel {
      */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            JFrame window = new JFrame("PROJECT REACTOR - INSTRUCCIONES");
+            JFrame window = new JFrame("СИТО - INSTRUCCIONES");
             InstructionsPanel instructions = new InstructionsPanel();
             instructions.getMainPanel().setPreferredSize(new Dimension(1280, 720));
 
