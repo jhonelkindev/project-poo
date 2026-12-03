@@ -19,15 +19,18 @@ public class StoryController extends KeyAdapter {
     private boolean finished;
 
     private Runnable onFinish;
+    private AudioController audio;
 
     /**
      * Crea la escena con la vista y el modelo
      *
      * @param panel  parte visual de los paneles
      * @param scenes parte logica de la obtencion de imagenes y texto
+     * @param audio  sonido en la escena
      */
-    public StoryController(StoryPanel panel, StoryScene[] scenes) {
+    public StoryController(StoryPanel panel, StoryScene[] scenes, AudioController audio) {
         this.panel = panel;
+        this.audio = audio;
         this.scenes = scenes;
         this.sceneIndex = 0;
         this.lineIndex = 0;
@@ -54,7 +57,7 @@ public class StoryController extends KeyAdapter {
      */
     private void showLine() {
         String line = scenes[sceneIndex].getLine(lineIndex);
-        typer = new TypewriterThread(panel, line);
+        typer = new TypewriterThread(panel, line, audio);
         typer.start();
     }
 
@@ -85,6 +88,10 @@ public class StoryController extends KeyAdapter {
      */
     private void showScene() {
         panel.setBackgroundImage(scenes[sceneIndex].getImagePath());
+        if (scenes[sceneIndex].getSound() != null) {
+            audio.playEffect(scenes[sceneIndex].getSound());
+        }
+        //TODO sonido cuando exista el sonido del tecleo
         showLine();
     }
 

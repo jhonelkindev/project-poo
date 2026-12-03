@@ -24,18 +24,24 @@ public class TypewriterThread extends Thread {
      * Panel de historia
      */
     private StoryPanel panel;
+    /**
+     * Controlador para poner el audio
+     */
+    private AudioController audio;
 
     /**
      * Crea el hilo inicializando sus valores
      *
      * @param panel el panel de la historia
      * @param text  el texto que se muestra en la barra de informacion
+     * @param audio controlador que reproduce el audio
      *
      */
-    public TypewriterThread(StoryPanel panel, String text) {
+    public TypewriterThread(StoryPanel panel, String text, AudioController audio) {
         this.running = false;
         this.panel = panel;
         this.text = text;
+        this.audio = audio;
 
     }
 
@@ -49,6 +55,9 @@ public class TypewriterThread extends Thread {
         while (running && visibleChars < text.length()) {
             visibleChars++;
             panel.showText(text.substring(0, visibleChars));
+            if (visibleChars % 4 == 0 && text.charAt(visibleChars - 1) != ' ') {
+                audio.playTyping();
+            }
             try {
                 Thread.sleep(25);
             } catch (InterruptedException e) {

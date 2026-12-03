@@ -100,7 +100,7 @@ public class StoryData {
                 }),
                 new StoryScene("/frames/paneles_historia/11_traicion_corporacion.png", new String[]{
                         "*BANG*"
-                }),
+                }, "disparo.wav"),
                 new StoryScene("/frames/paneles_historia/12_televisor.png", new String[]{
                         "Noticiero: Accidente en el reactor 7 de la planta nuclear Helix, sin víctimas mortales."
                 })
@@ -116,7 +116,7 @@ public class StoryData {
         return new StoryScene[]{
                 new StoryScene("/frames/paneles_historia/Game_Over_Explosion.png", new String[]{
                         "ALERTA NACIONAL: Accidente nuclear. Busque refugio, esto no es un simulacro."
-                })
+                }, "game_over.wav")
         };
     }
 }
